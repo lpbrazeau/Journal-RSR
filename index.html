@@ -9,57 +9,53 @@
 <title>Journal des équipes</title>
 <style>
   :root{
-    --asphalte:#1c1f24; --asphalte-2:#2a2e35;
-    --beton:#e9e6e0; --carte:#ffffff;
-    --hiviz:#f5a623; --hiviz-fonce:#d98807;
-    --encre:#16181c; --muet:#6b7280; --ligne:#d8d4cc;
-    --enjeu:#c8362f; --enjeu-bg:#fbeeed; --enjeu-clair:#e57a74;
-    --victoire:#1f7a43; --victoire-bg:#eaf5ee;
-    --regle:#6b7280;
-    --rayon:14px; --pad:16px;
-    --safe-bot:env(safe-area-inset-bottom,0px);
-    --safe-top:env(safe-area-inset-top,0px);
+    --asphalte:#1c1f24;--asphalte-2:#2a2e35;--beton:#e9e6e0;--carte:#ffffff;
+    --hiviz:#f5a623;--hiviz-fonce:#d98807;--encre:#16181c;--muet:#6b7280;--ligne:#d8d4cc;
+    --enjeu:#c8362f;--enjeu-bg:#fbeeed;--enjeu-clair:#e57a74;
+    --victoire:#1f7a43;--victoire-bg:#eaf5ee;
+    --rayon:14px;--pad:16px;--safe-bot:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--beton);color:var(--encre);
-    font-size:16px;line-height:1.4;padding-bottom:calc(78px + var(--safe-bot));-webkit-text-size-adjust:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--beton);color:var(--encre);font-size:16px;line-height:1.4;padding-bottom:calc(78px + var(--safe-bot));-webkit-text-size-adjust:100%}
   .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
   h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em}
-
-  header{position:sticky;top:0;z-index:20;background:var(--asphalte);color:#fff;
-    padding:calc(12px + var(--safe-top)) var(--pad) 12px;border-bottom:4px solid var(--hiviz);
-    display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header{position:sticky;top:0;z-index:20;background:var(--asphalte);color:#fff;padding:calc(12px + var(--safe-top)) var(--pad) 12px;border-bottom:4px solid var(--hiviz);display:flex;align-items:center;justify-content:space-between;gap:12px}
   header .titre{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
   header .compagnie{font-size:12px;color:#a9b0ba;font-weight:600;margin-top:2px}
-  header .badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
-    background:var(--hiviz);color:#241a00;padding:5px 9px;border-radius:6px}
-
+  header .badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--hiviz);color:#241a00;padding:5px 9px;border-radius:6px}
   main{max-width:640px;margin:0 auto;padding:var(--pad)}
-  .vue{display:none}
-  .vue.active{display:block;animation:fade .2s ease}
+  .vue{display:none}.vue.active{display:block;animation:fade .2s ease}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
   .section-titre{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muet);margin:22px 2px 8px}
   .section-titre:first-child{margin-top:4px}
-
   .carte{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:var(--pad);margin-bottom:12px}
-  label.champ{display:block;margin-bottom:14px}
-  label.champ:last-child{margin-bottom:0}
+  label.champ{display:block;margin-bottom:14px}label.champ:last-child{margin-bottom:0}
   .lbl{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muet);margin-bottom:6px}
   input,select,textarea{width:100%;font:inherit;color:var(--encre);background:#fbfaf8;border:1.5px solid var(--ligne);border-radius:10px;padding:12px}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hiviz);box-shadow:0 0 0 3px rgba(245,166,35,.18)}
-  textarea{resize:vertical;min-height:72px}
-  .paire{display:flex;gap:10px}
-  .paire>*{flex:1}
-
+  textarea{resize:vertical;min-height:64px}
+  .paire{display:flex;gap:10px}.paire>*{flex:1}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1.5px solid var(--ligne);background:#fbfaf8;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+  .chip{border:1.5px solid var(--ligne);background:#fbfaf8;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
   .chip.on{background:var(--asphalte);color:#fff;border-color:var(--asphalte)}
   .chip[data-c="Excellent"].on,.chip[data-c="Bon"].on{background:var(--victoire);border-color:var(--victoire)}
   .chip[data-c="Tendu"].on,.chip[data-c="Difficile"].on{background:var(--enjeu);border-color:var(--enjeu)}
 
-  /* lignes dynamiques enjeux/victoires/suivis */
+  /* blocs équipe (accordéon) */
+  .bloc-equipe{background:var(--carte);border:1px solid var(--ligne);border-left:4px solid var(--hiviz);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .bloc-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;cursor:pointer}
+  .bt-txt{min-width:0;flex:1}
+  .bt-nom{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bt-sous{font-size:12px;color:var(--muet);font-weight:600;margin-top:2px}
+  .chevron{flex:0 0 auto;color:var(--muet);font-size:13px;transition:transform .2s;font-weight:800}
+  .bloc-equipe.ferme .bloc-corps{display:none}
+  .bloc-equipe.ferme .chevron{transform:rotate(-90deg)}
+  .bloc-corps{padding:2px 14px 14px;border-top:1px solid var(--ligne)}
+  .sous-titre{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muet);margin:16px 0 8px}
+  .sous-titre.enj{color:var(--enjeu)}.sous-titre.vic{color:var(--victoire)}
+  .btn-retirer{width:100%;background:#fff;border:1.5px solid var(--enjeu);color:var(--enjeu);border-radius:10px;padding:11px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;margin-top:18px}
+
   .ligne-dyn{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
   .ligne-dyn textarea{min-height:44px;padding:10px}
   .btn-x{flex:0 0 auto;width:38px;height:44px;border-radius:9px;border:1.5px solid var(--ligne);background:#fff;color:var(--enjeu);font-size:20px;font-weight:700;cursor:pointer;line-height:1}
@@ -77,42 +73,43 @@
   .suivi-sous .btn-x{height:40px}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.03em}
-  .btn-primaire{background:var(--hiviz);color:#241a00}
-  .btn-primaire:active{background:var(--hiviz-fonce)}
+  .btn-primaire{background:var(--hiviz);color:#241a00}.btn-primaire:active{background:var(--hiviz-fonce)}
   .btn-sombre{background:var(--asphalte);color:#fff}
   .btn-secondaire{background:#fff;color:var(--asphalte);border:1.5px solid var(--ligne)}
   .btn-danger{background:#fff;color:var(--enjeu);border:1.5px solid var(--enjeu)}
   .btn.petit{width:auto;padding:10px 14px;font-size:13px;border-radius:10px}
+  .btn-ajout-equipe{width:100%;background:var(--asphalte);color:#fff;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:14px;text-transform:uppercase;letter-spacing:.03em}
 
   .filtre-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
   .filtre-bar select,.filtre-bar input{padding:10px}
   .filtre-bar select{flex:1;min-width:120px}
   .filtre-bar input[type=month]{flex:0 0 auto;width:148px}
+  .filtre-check{display:flex;align-items:center;gap:8px;margin:0 2px 12px;font-size:14px;font-weight:600;color:var(--muet)}
+  .filtre-check input{width:auto}
 
   .resume{display:flex;gap:8px;margin-bottom:14px}
   .stat{flex:1;background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:12px 14px}
   .stat .n{font-size:26px;font-weight:800;line-height:1}
   .stat .l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muet);margin-top:4px}
-  .stat.enjeux{border-left:5px solid var(--enjeu)} .stat.enjeux .n{color:var(--enjeu)}
-  .stat.victoires{border-left:5px solid var(--victoire)} .stat.victoires .n{color:var(--victoire)}
+  .stat.enjeux{border-left:5px solid var(--enjeu)}.stat.enjeux .n{color:var(--enjeu)}
+  .stat.victoires{border-left:5px solid var(--victoire)}.stat.victoires .n{color:var(--victoire)}
 
-  .entree{background:var(--carte);border:1px solid var(--ligne);border-left:5px solid var(--hiviz);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
-  .entree:active{background:#faf8f4}
-  .e-haut{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
-  .e-date{font-weight:800;font-size:16px}
-  .e-proj{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--asphalte);color:#fff;padding:3px 8px;border-radius:5px;white-space:nowrap}
-  .e-equipe{font-size:13px;color:var(--muet);margin-bottom:8px}
-  .e-equipe b{color:var(--encre)}
-  .e-pills{display:flex;gap:8px;flex-wrap:wrap}
+  .jour{background:var(--carte);border:1px solid var(--ligne);border-left:5px solid var(--hiviz);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+  .jour:active{background:#faf8f4}
+  .j-haut{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+  .j-date{font-weight:800;font-size:17px}
+  .j-nb{font-size:12px;font-weight:700;color:var(--muet)}
+  .j-equipes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .j-eq{font-size:12px;font-weight:700;background:#eef0f2;color:var(--asphalte);padding:3px 9px;border-radius:999px}
+  .j-eq .sc{color:var(--hiviz-fonce)}
+  .j-pills{display:flex;gap:8px;flex-wrap:wrap}
   .pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;display:inline-flex;gap:5px;align-items:center}
   .pill.enjeu{background:var(--enjeu-bg);color:var(--enjeu)}
   .pill.victoire{background:var(--victoire-bg);color:var(--victoire)}
-  .pill.climat{background:#eef0f2;color:var(--asphalte)}
   .pill.suivi{background:#fdf0d9;color:var(--hiviz-fonce)}
 
   .projet-item{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .pi-info{min-width:0}
-  .pi-num{font-weight:800;font-size:15px}
+  .pi-info{min-width:0}.pi-num{font-weight:800;font-size:15px}
   .pi-num .archive{font-size:10px;background:var(--muet);color:#fff;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.04em}
   .pi-nom{font-size:13px;color:var(--muet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pi-compte{font-size:12px;color:var(--muet);margin-top:3px}
@@ -120,36 +117,28 @@
   .pi-btn{width:40px;height:40px;border-radius:9px;border:1.5px solid var(--ligne);background:#fff;font-size:17px;cursor:pointer}
 
   .vide{text-align:center;color:var(--muet);padding:44px 16px}
-  .vide .gros{font-size:40px;margin-bottom:8px}
-  .vide p{margin:6px 0}
+  .vide .gros{font-size:40px;margin-bottom:8px}.vide p{margin:6px 0}
   .aide{font-size:12px;color:var(--muet);margin:2px 2px 10px}
-
-  /* tableau des suivis */
-  .filtre-check{display:flex;align-items:center;gap:8px;margin:0 2px 12px;font-size:14px;font-weight:600;color:var(--muet)}
-  .filtre-check input{width:auto}
   .grp-titre{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--asphalte);padding:6px 11px;border-radius:6px;margin:18px 0 8px;display:inline-block}
   .suivi-row{background:var(--carte);border:1px solid var(--ligne);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;gap:11px;align-items:flex-start}
+  .suivi-row.retard{border-left:4px solid var(--enjeu)}
   .suivi-check{flex:0 0 auto;width:27px;height:27px;border-radius:7px;border:2px solid var(--muet);background:#fff;cursor:pointer;font-size:16px;line-height:1;color:#fff;padding:0;font-weight:800}
   .suivi-check.fait{background:var(--victoire);border-color:var(--victoire)}
   .suivi-corps{flex:1;min-width:0}
   .suivi-txt{word-break:break-word;cursor:pointer;white-space:pre-wrap}
   .suivi-row.fait .suivi-txt{text-decoration:line-through;color:var(--muet)}
-  .suivi-row.retard{border-left:4px solid var(--enjeu)}
   .suivi-meta{font-size:12px;color:var(--muet);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap}
   .suivi-meta .eq b{color:var(--encre)}
   .suivi-meta .ech{font-weight:700;color:var(--asphalte)}
   .suivi-meta .ech.retard{color:var(--enjeu)}
 
-  /* photos */
-  .photo-grille{display:flex;flex-wrap:wrap;gap:8px}
-  .photo-grille:empty{display:none}
+  .photo-grille{display:flex;flex-wrap:wrap;gap:8px}.photo-grille:empty{display:none}
   .photo-vig{position:relative;width:84px;height:84px;border-radius:9px;overflow:hidden;border:1px solid var(--ligne);background:#e4e1db}
   .photo-vig img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
   .photo-x{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:6px;border:none;background:rgba(20,22,26,.72);color:#fff;font-size:16px;font-weight:700;line-height:1;cursor:pointer;padding:0}
   .lightbox{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:16px}
   .lightbox.on{display:flex}
   .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
-  .detail-bloc .photo-grille{margin-top:2px}
 
   nav.onglets{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--ligne);display:flex;padding-bottom:var(--safe-bot)}
   nav.onglets button{flex:1;background:none;border:none;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muet);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
@@ -162,20 +151,18 @@
   @keyframes monte{from{transform:translateY(30px)}to{transform:none}}
   .modale-tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:sticky;top:-16px;background:var(--beton);padding-top:6px;margin-top:-6px}
   .fermer{background:none;border:none;font-size:30px;color:var(--muet);cursor:pointer;line-height:1;padding:0 4px}
-
+  .detail-eqtete{background:var(--asphalte);color:#fff;border-radius:10px;padding:10px 12px;margin:14px 0 8px;font-weight:800}
+  .detail-eqtete .sc{font-size:12px;color:var(--hiviz);font-weight:700}
+  .detail-eqtete .cl{font-size:12px;color:#a9b0ba;font-weight:600}
   .detail-bloc{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:14px;margin-bottom:10px}
-  .detail-bloc h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-  .detail-bloc h3.enj{color:var(--enjeu)} .detail-bloc h3.vic{color:var(--victoire)} .detail-bloc h3.neu{color:var(--muet)}
+  .detail-bloc h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  .detail-bloc h3.enj{color:var(--enjeu)}.detail-bloc h3.vic{color:var(--victoire)}.detail-bloc h3.neu{color:var(--muet)}
   .item-liste{padding:8px 0;border-bottom:1px dashed var(--ligne);display:flex;gap:8px;align-items:flex-start}
   .item-liste:last-child{border-bottom:none}
   .item-liste .txt{flex:1;white-space:pre-wrap;word-break:break-word}
   .item-liste .tag{flex:0 0 auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:5px;margin-top:2px}
-  .tag.ouvert{background:var(--enjeu-bg);color:var(--enjeu)}
-  .tag.regle{background:var(--victoire-bg);color:var(--victoire)}
+  .tag.ouvert{background:var(--enjeu-bg);color:var(--enjeu)}.tag.regle{background:var(--victoire-bg);color:var(--victoire)}
   .contenu{white-space:pre-wrap;word-break:break-word}
-  .dl-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--ligne)}
-  .dl-row:last-child{border-bottom:none}
-  .dl-row .k{color:var(--muet)} .dl-row .v{font-weight:700;text-align:right}
   .actions-detail{display:flex;gap:8px;margin-top:6px}
 
   .toast{position:fixed;bottom:calc(88px + var(--safe-bot));left:50%;transform:translateX(-50%);background:var(--asphalte);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
@@ -187,14 +174,12 @@
     header,nav.onglets,main,.modale-fond,.toast{display:none !important}
     #zone-impression{display:block !important;padding:24px;color:#000;font-size:12px}
     .imp-tete{border-bottom:3px solid #000;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end}
-    .imp-tete .t{font-size:20px;font-weight:800}
-    .imp-tete .c{font-size:13px}
-    .imp-proj{font-size:14px;font-weight:800;background:#000;color:#fff;display:inline-block;padding:4px 10px;margin-bottom:6px}
-    .imp-meta{font-size:12px;margin-bottom:14px}
-    .imp-sec{margin-bottom:14px;page-break-inside:avoid}
+    .imp-tete .t{font-size:20px;font-weight:800}.imp-tete .c{font-size:13px}
+    .imp-eq{font-size:14px;font-weight:800;background:#000;color:#fff;display:inline-block;padding:4px 10px;margin:14px 0 6px}
+    .imp-meta{font-size:12px;margin-bottom:10px}
+    .imp-sec{margin-bottom:12px;page-break-inside:avoid}
     .imp-sec h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #000;padding-bottom:3px;margin:0 0 6px}
-    .imp-sec ul{margin:0;padding-left:18px}
-    .imp-sec li{margin-bottom:3px}
+    .imp-sec ul{margin:0;padding-left:18px}.imp-sec li{margin-bottom:3px}
     .imp-sec .st{font-size:9px;font-weight:800;border:1px solid #000;padding:0 4px;margin-left:6px;text-transform:uppercase}
     .imp-sec .c{white-space:pre-wrap}
     .imp-saut{page-break-after:always}
@@ -214,120 +199,69 @@
 </header>
 
 <main>
-  <!-- ====== NOUVELLE ENTRÉE ====== -->
+  <!-- ====== JOURNÉE (nouveau/édition) ====== -->
   <section id="vue-nouveau" class="vue active">
-    <div class="section-titre" id="titre-form">Nouvelle entrée</div>
-
+    <div class="section-titre" id="titre-form">Journée d'aujourd'hui</div>
     <div class="carte">
-      <div class="paire">
-        <label class="champ">
-          <span class="lbl">Date</span>
-          <input type="date" id="f-date">
-        </label>
-        <label class="champ">
-          <span class="lbl">Projet</span>
-          <select id="f-projet"></select>
-        </label>
-      </div>
       <label class="champ">
-        <span class="lbl">Équipe / contremaître</span>
-        <input type="text" id="f-equipe" list="dl-equipes" placeholder="Ex. Équipe A – J. Tremblay">
-        <datalist id="dl-equipes"></datalist>
+        <span class="lbl">Date de la journée</span>
+        <input type="date" id="f-date">
       </label>
     </div>
 
-    <div class="section-titre">Climat de l'équipe</div>
-    <div class="carte">
-      <div class="chips" id="f-climat-chips">
-        <span class="chip" data-c="Excellent">Excellent</span>
-        <span class="chip" data-c="Bon">Bon</span>
-        <span class="chip" data-c="Correct">Correct</span>
-        <span class="chip" data-c="Tendu">Tendu</span>
-        <span class="chip" data-c="Difficile">Difficile</span>
-      </div>
-    </div>
+    <div class="section-titre">Équipes de la journée</div>
+    <div id="f-blocs"></div>
+    <button class="btn-ajout-equipe" type="button" onclick="ajouterBloc()">+ Ajouter une équipe</button>
 
-    <div class="section-titre" style="color:var(--enjeu)">⚠ Enjeux du jour</div>
-    <div class="carte">
-      <div id="f-enjeux"></div>
-      <button class="btn-ajout ajout-enjeu" type="button" onclick="ajouterEnjeu()">+ Ajouter un enjeu</button>
-      <p class="aide" style="margin-top:8px">Le bouton à gauche bascule <b>Ouvert</b> / <b>Réglé</b>.</p>
-    </div>
+    <button class="btn btn-primaire" onclick="sauvegarder()" style="margin-bottom:10px">💾 Enregistrer la journée</button>
+    <button class="btn btn-secondaire" id="btn-annuler-edit" style="display:none" onclick="editionId=null;reinitFormulaire();allerA('journal')">Annuler</button>
 
-    <div class="section-titre" style="color:var(--victoire)">★ Victoires / bons coups</div>
-    <div class="carte">
-      <div id="f-victoires"></div>
-      <button class="btn-ajout ajout-victoire" type="button" onclick="ajouterVictoire()">+ Ajouter une victoire</button>
-    </div>
-
-    <div class="section-titre">Suivis / actions à faire</div>
-    <div class="carte">
-      <div id="f-suivis"></div>
-      <button class="btn-ajout ajout-neutre" type="button" onclick="ajouterSuivi()">+ Ajouter un suivi</button>
-    </div>
-
-    <div class="section-titre">Notes générales</div>
-    <div class="carte">
-      <label class="champ">
-        <span class="lbl">Observations libres</span>
-        <textarea id="f-notes" placeholder="Contexte, décisions, discussions RH, client…"></textarea>
-      </label>
-    </div>
-
-    <div class="section-titre">📷 Photos <span style="text-transform:none;font-weight:600;color:var(--muet)">— optionnel</span></div>
-    <div class="carte">
-      <div id="f-photos" class="photo-grille" style="margin-bottom:10px"></div>
-      <button class="btn-ajout ajout-neutre" type="button" onclick="document.getElementById('photo-input').click()">+ Ajouter une photo</button>
-      <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="ajouterPhotos(this)">
-      <p class="aide" style="margin-top:8px">Prends une photo ou choisis-en dans ta galerie. Elles sont compressées pis gardées sur ton appareil.</p>
-    </div>
-
-    <button class="btn btn-primaire" onclick="sauvegarder()" style="margin-bottom:10px">💾 Enregistrer l'entrée</button>
-    <button class="btn btn-secondaire" id="btn-annuler-edit" style="display:none" onclick="reinitFormulaire();allerA('journal')">Annuler la modification</button>
+    <datalist id="dl-equipes"></datalist>
+    <datalist id="dl-souscodes"></datalist>
   </section>
 
   <!-- ====== JOURNAL ====== -->
   <section id="vue-journal" class="vue">
     <div class="section-titre">Journal</div>
     <div class="filtre-bar">
-      <select id="filtre-projet" onchange="rendreJournal()"><option value="">Tous les projets</option></select>
+      <select id="filtre-projet" onchange="rendreJournal()"><option value="">Tous les chantiers</option></select>
       <select id="filtre-equipe" onchange="rendreJournal()"><option value="">Toutes les équipes</option></select>
+      <select id="filtre-souscode" onchange="rendreJournal()"><option value="">Tous les sous-codes</option></select>
       <input type="month" id="filtre-mois" onchange="rendreJournal()">
     </div>
     <div class="resume" id="resume"></div>
     <div id="liste-journal"></div>
   </section>
 
+  <!-- ====== SUIVIS ====== -->
+  <section id="vue-suivis" class="vue">
+    <div class="section-titre">Actions à suivre</div>
+    <div class="filtre-bar">
+      <select id="filtre-s-projet" onchange="rendreSuivis()"><option value="">Tous les chantiers</option></select>
+      <select id="filtre-s-equipe" onchange="rendreSuivis()"><option value="">Toutes les équipes</option></select>
+      <select id="filtre-s-souscode" onchange="rendreSuivis()"><option value="">Tous les sous-codes</option></select>
+    </div>
+    <label class="filtre-check"><input type="checkbox" id="filtre-s-done" onchange="rendreSuivis()"> Afficher les actions faites</label>
+    <div class="resume" id="resume-suivis"></div>
+    <div id="liste-suivis"></div>
+  </section>
+
   <!-- ====== PROJETS ====== -->
   <section id="vue-projets" class="vue">
-    <div class="section-titre">Projets</div>
+    <div class="section-titre">Chantiers / projets</div>
     <div class="carte">
       <div class="paire">
-        <label class="champ" style="flex:1">
-          <span class="lbl">Numéro</span>
-          <input type="text" id="np-numero" placeholder="Ex. HQ-2214">
-        </label>
-        <label class="champ" style="flex:2">
-          <span class="lbl">Nom du projet</span>
-          <input type="text" id="np-nom" placeholder="Ex. Montmorency – secteur 3">
-        </label>
+        <label class="champ" style="flex:1"><span class="lbl">Numéro</span><input type="text" id="np-numero" placeholder="Ex. HQ-2214"></label>
+        <label class="champ" style="flex:2"><span class="lbl">Nom du chantier</span><input type="text" id="np-nom" placeholder="Ex. Montmorency – secteur 3"></label>
       </div>
-      <label class="champ">
-        <span class="lbl">Client (optionnel)</span>
-        <input type="text" id="np-client" placeholder="Ex. Hydro-Québec">
-      </label>
-      <button class="btn btn-sombre" onclick="ajouterProjet()">+ Créer le projet</button>
+      <label class="champ"><span class="lbl">Client (optionnel)</span><input type="text" id="np-client" placeholder="Ex. Hydro-Québec"></label>
+      <button class="btn btn-sombre" onclick="ajouterProjet()">+ Créer le chantier</button>
     </div>
-
-    <div class="section-titre">Liste des projets</div>
+    <div class="section-titre">Liste des chantiers</div>
     <div id="liste-projets"></div>
-
     <div class="section-titre">Sauvegarde & réglages</div>
     <div class="carte">
-      <label class="champ">
-        <span class="lbl">Nom de la compagnie</span>
-        <input type="text" id="reg-compagnie" placeholder="Nom affiché sur les rapports">
-      </label>
+      <label class="champ"><span class="lbl">Nom de la compagnie</span><input type="text" id="reg-compagnie" placeholder="Nom affiché sur les rapports"></label>
       <button class="btn btn-secondaire" style="margin-bottom:10px" onclick="enregistrerReglages()">Enregistrer le nom</button>
       <div class="paire">
         <button class="btn btn-secondaire petit" style="width:100%" onclick="exporterSauvegarde()">⬇ Sauvegarde (JSON)</button>
@@ -337,33 +271,18 @@
       <p class="aide" style="margin-top:10px">Tout reste sur ton appareil. Fais une sauvegarde de temps en temps pis garde-la sur ton nuage.</p>
     </div>
   </section>
-
-  <!-- ====== SUIVIS / ACTIONS ====== -->
-  <section id="vue-suivis" class="vue">
-    <div class="section-titre">Actions à suivre</div>
-    <div class="filtre-bar">
-      <select id="filtre-s-projet" onchange="rendreSuivis()"><option value="">Tous les projets</option></select>
-      <select id="filtre-s-equipe" onchange="rendreSuivis()"><option value="">Toutes les équipes</option></select>
-    </div>
-    <label class="filtre-check"><input type="checkbox" id="filtre-s-done" onchange="rendreSuivis()"> Afficher les actions faites</label>
-    <div class="resume" id="resume-suivis"></div>
-    <div id="liste-suivis"></div>
-  </section>
 </main>
 
 <nav class="onglets">
-  <button data-vue="nouveau" class="on" onclick="allerA('nouveau')"><span class="ic">✏️</span>Nouveau</button>
+  <button data-vue="nouveau" class="on" onclick="allerA('nouveau')"><span class="ic">✏️</span>Journée</button>
   <button data-vue="journal" onclick="allerA('journal')"><span class="ic">📖</span>Journal</button>
   <button data-vue="suivis" onclick="allerA('suivis')"><span class="ic">📌</span>Suivis</button>
-  <button data-vue="projets" onclick="allerA('projets')"><span class="ic">📁</span>Projets</button>
+  <button data-vue="projets" onclick="allerA('projets')"><span class="ic">📁</span>Chantiers</button>
 </nav>
 
 <div class="modale-fond" id="modale" onclick="if(event.target===this)fermerModale()">
   <div class="modale">
-    <div class="modale-tete">
-      <h2 id="md-titre" style="font-size:18px">Entrée</h2>
-      <button class="fermer" onclick="fermerModale()">×</button>
-    </div>
+    <div class="modale-tete"><h2 id="md-titre" style="font-size:18px">Journée</h2><button class="fermer" onclick="fermerModale()">×</button></div>
     <div id="md-corps"></div>
   </div>
 </div>
@@ -373,350 +292,391 @@
 <div id="zone-impression"></div>
 
 <script>
-const DB_NOM='journal_equipes', DB_VER=1;
-let db=null, editionId=null, climatChoisi='', projetsCache=[];
+const DB_NOM='journal_equipes', DB_VER=2;
+let db=null, editionId=null, projetsCache=[], blocPhotos={}, photosDetailMap={};
 
-/* ---- IndexedDB ---- */
+/* ---------- IndexedDB ---------- */
 function ouvrirDB(){return new Promise((res,rej)=>{
   const req=indexedDB.open(DB_NOM,DB_VER);
   req.onupgradeneeded=e=>{const d=e.target.result;
     if(!d.objectStoreNames.contains('projets')) d.createObjectStore('projets',{keyPath:'id'});
-    if(!d.objectStoreNames.contains('entrees')){const s=d.createObjectStore('entrees',{keyPath:'id'});
-      s.createIndex('projetId','projetId',{unique:false});s.createIndex('date','date',{unique:false});}
+    if(!d.objectStoreNames.contains('entrees')){const s=d.createObjectStore('entrees',{keyPath:'id'});s.createIndex('date','date',{unique:false});}
+    if(!d.objectStoreNames.contains('journees')){const s=d.createObjectStore('journees',{keyPath:'id'});s.createIndex('date','date',{unique:false});}
     if(!d.objectStoreNames.contains('meta')) d.createObjectStore('meta',{keyPath:'cle'});
   };
   req.onsuccess=e=>{db=e.target.result;res(db);};req.onerror=e=>rej(e.target.error);
 });}
 function tx(s,m='readonly'){return db.transaction(s,m).objectStore(s);}
-function tousLes(s){return new Promise((res,rej)=>{const r=tx(s).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function tousLes(s){return new Promise((res,rej)=>{try{const r=tx(s).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){res([]);}});}
 function mettre(s,o){return new Promise((res,rej)=>{const r=tx(s,'readwrite').put(o);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
 function supprimer(s,id){return new Promise((res,rej)=>{const r=tx(s,'readwrite').delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
 function lireMeta(cle){return new Promise(res=>{const r=tx('meta').get(cle);r.onsuccess=()=>res(r.result?r.result.valeur:null);r.onerror=()=>res(null);});}
 
-/* ---- Utils ---- */
+/* ---------- Utils ---------- */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const auj=()=>new Date().toISOString().slice(0,10);
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}
 function echapper(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function dateFr(iso){if(!iso)return '';const[a,m,j]=iso.split('-');const mois=['janv.','févr.','mars','avr.','mai','juin','juill.','août','sept.','oct.','nov.','déc.'];return `${parseInt(j)} ${mois[parseInt(m)-1]} ${a}`;}
-function nomProjet(id){const p=projetsCache.find(p=>p.id===id);return p?(p.numero||p.nom):'Projet supprimé';}
-function projetComplet(id){const p=projetsCache.find(p=>p.id===id);return p||{numero:'—',nom:'Projet supprimé',client:''};}
+function dateLongue(iso){if(!iso)return '';const d=new Date(iso+'T12:00:00');const jours=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];return jours[d.getDay()]+' '+dateFr(iso);}
+function nomProjet(id){const p=projetsCache.find(p=>p.id===id);return p?(p.numero||p.nom):'Chantier supprimé';}
+function projetComplet(id){const p=projetsCache.find(p=>p.id===id);return p||{numero:'—',nom:'Chantier supprimé',client:''};}
+function normSuivis(arr){return (arr||[]).map(x=>typeof x==='string'?{txt:x,fait:false,echeance:''}:{txt:x.txt||'',fait:!!x.fait,echeance:x.echeance||''});}
+function normBloc(b){return {id:b.id||uid(),projetId:b.projetId||'',equipe:b.equipe||'',sousCode:b.sousCode||'',climat:b.climat||'',enjeux:b.enjeux||[],victoires:b.victoires||[],suivis:normSuivis(b.suivis),notes:b.notes||'',photos:b.photos||[]};}
 
-/* ---- Photos ---- */
-let photosForm=[], photosDetail=[];
-async function compresserImage(file){
-  const maxDim=1400, q=0.7;
-  let bmp;
-  try{ bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); }
-  catch(_){ bmp=await new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(file);}); }
-  let w=bmp.width,h=bmp.height;
-  if(w>h&&w>maxDim){h=Math.round(h*maxDim/w);w=maxDim;}
-  else if(h>=w&&h>maxDim){w=Math.round(w*maxDim/h);h=maxDim;}
-  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
-  cv.getContext('2d').drawImage(bmp,0,0,w,h);
-  if(bmp.close)bmp.close();
-  return cv.toDataURL('image/jpeg',q);
-}
-async function ajouterPhotos(input){
-  const files=[...input.files]; input.value='';
-  if(!files.length)return;
-  toast(files.length>1?'Compression des photos…':'Compression de la photo…');
-  for(const f of files){ if(!f.type.startsWith('image/'))continue; try{ photosForm.push(await compresserImage(f)); }catch(e){ console.error(e); } }
-  rendrePhotosForm();
-  toast('Photo'+(files.length>1?'s ajoutées':' ajoutée')+' ✓');
-}
-function rendrePhotosForm(){
-  document.getElementById('f-photos').innerHTML=photosForm.map((src,i)=>
-    `<div class="photo-vig"><img src="${src}" onclick="voirPhotoForm(${i})"><button type="button" class="photo-x" onclick="retirerPhoto(${i})">×</button></div>`).join('');
-}
-function retirerPhoto(i){photosForm.splice(i,1);rendrePhotosForm();}
-function voirPhotoForm(i){lightbox(photosForm[i]);}
-function voirPhotoDetail(i){lightbox(photosDetail[i]);}
-function lightbox(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('on');}
-function fermerLightbox(){document.getElementById('lightbox').classList.remove('on');}
-
-/* ---- Navigation ---- */
+/* ---------- Navigation ---------- */
 function allerA(vue){
   document.querySelectorAll('.vue').forEach(v=>v.classList.remove('active'));
   document.getElementById('vue-'+vue).classList.add('active');
   document.querySelectorAll('nav.onglets button').forEach(b=>b.classList.toggle('on',b.dataset.vue===vue));
   window.scrollTo(0,0);
+  if(vue==='nouveau'){ if(!editionId) reinitFormulaire(); majDatalists(); }
   if(vue==='journal') rendreJournal();
   if(vue==='suivis') rendreSuivis();
   if(vue==='projets') rendreProjets();
 }
-/* normalise les suivis : ancien format (texte) -> {txt,fait} */
-function normSuivis(arr){return (arr||[]).map(x=>typeof x==='string'?{txt:x,fait:false,echeance:''}:{txt:x.txt||'',fait:!!x.fait,echeance:x.echeance||''});}
+async function majDatalists(){
+  const journees=await tousLes('journees');
+  const eqs=new Set(), scs=new Set();
+  journees.forEach(j=>(j.equipes||[]).forEach(b=>{if(b.equipe)eqs.add(b.equipe);if(b.sousCode)scs.add(b.sousCode);}));
+  const dle=document.getElementById('dl-equipes'), dls=document.getElementById('dl-souscodes');
+  if(dle) dle.innerHTML=[...eqs].sort().map(x=>`<option value="${echapper(x)}">`).join('');
+  if(dls) dls.innerHTML=[...scs].sort().map(x=>`<option value="${echapper(x)}">`).join('');
+}
 
-/* ---- Lignes dynamiques ---- */
-function ajouterEnjeu(txt='',statut='ouvert'){
-  const c=document.getElementById('f-enjeux');const d=document.createElement('div');d.className='ligne-dyn';
-  const regle=statut==='regle';
-  d.innerHTML=`<button type="button" class="btn-statut ${regle?'regle':''}" onclick="basculerStatut(this)" data-statut="${regle?'regle':'ouvert'}">${regle?'Réglé':'Ouvert'}</button>
-    <textarea placeholder="Décris l'enjeu…">${echapper(txt)}</textarea>
-    <button class="btn-x" type="button" onclick="this.parentNode.remove()">×</button>`;
-  c.appendChild(d);
+/* ---------- Options de projet pour un select ---------- */
+function optionsProjets(selId){
+  const actifs=projetsCache.filter(p=>p.actif!==false);
+  let liste=actifs.slice();
+  if(selId && !liste.find(p=>p.id===selId)){const p=projetsCache.find(p=>p.id===selId);if(p)liste.unshift(p);}
+  if(!liste.length) return '<option value="">— Aucun chantier —</option>';
+  return liste.map(p=>`<option value="${p.id}" ${p.id===selId?'selected':''}>${echapper(p.numero?p.numero+' – ':'')}${echapper(p.nom||'')}</option>`).join('');
 }
-function basculerStatut(btn){
-  const o=btn.dataset.statut==='ouvert';
-  const suivi=btn.closest('#f-suivis');
-  btn.dataset.statut=o?'regle':'ouvert';
-  btn.textContent=o?(suivi?'Fait':'Réglé'):(suivi?'À faire':'Ouvert');
-  btn.classList.toggle('regle',o);
-}
-function ajouterVictoire(txt=''){
-  const c=document.getElementById('f-victoires');const d=document.createElement('div');d.className='ligne-dyn';
-  d.innerHTML=`<textarea placeholder="Décris la victoire / le bon coup…">${echapper(txt)}</textarea>
-    <button class="btn-x" type="button" onclick="this.parentNode.remove()">×</button>`;
-  c.appendChild(d);
-}
-function ajouterSuivi(txt='',fait=false,echeance=''){
-  const c=document.getElementById('f-suivis');const d=document.createElement('div');d.className='ligne-suivi';
-  d.innerHTML=`<textarea placeholder="Action à faire / à qui…">${echapper(txt)}</textarea>
-    <div class="suivi-sous">
-      <button type="button" class="btn-statut ${fait?'regle':''}" onclick="basculerStatut(this)" data-statut="${fait?'regle':'ouvert'}">${fait?'Fait':'À faire'}</button>
-      <input type="date" class="suivi-ech" value="${echapper(echeance)}" aria-label="Échéance">
-      <button class="btn-x" type="button" onclick="this.closest('.ligne-suivi').remove()">×</button>
-    </div>`;
-  c.appendChild(d);
-}
-function lireSuivis(){const out=[];document.querySelectorAll('#f-suivis .ligne-suivi').forEach(l=>{const t=l.querySelector('textarea').value.trim();if(t)out.push({txt:t,fait:l.querySelector('.btn-statut').dataset.statut==='regle',echeance:l.querySelector('.suivi-ech').value});});return out;}
-function lireEnjeux(){const out=[];document.querySelectorAll('#f-enjeux .ligne-dyn').forEach(l=>{const t=l.querySelector('textarea').value.trim();if(t)out.push({txt:t,statut:l.querySelector('.btn-statut').dataset.statut});});return out;}
-function lireListe(id){const out=[];document.querySelectorAll('#'+id+' .ligne-dyn textarea').forEach(t=>{if(t.value.trim())out.push(t.value.trim());});return out;}
 
-/* ---- Climat ---- */
-document.getElementById('f-climat-chips').addEventListener('click',e=>{
-  const chip=e.target.closest('.chip');if(!chip)return;
+/* ---------- Lignes dynamiques ---------- */
+function enjeuHTML(txt='',statut='ouvert'){const r=statut==='regle';return `<div class="ligne-dyn"><button type="button" class="btn-statut ${r?'regle':''}" onclick="basculerStatut(this,'enjeu')" data-statut="${r?'regle':'ouvert'}">${r?'Réglé':'Ouvert'}</button><textarea placeholder="Décris l'enjeu…">${echapper(txt)}</textarea><button class="btn-x" type="button" onclick="this.closest('.ligne-dyn').remove()">×</button></div>`;}
+function victoireHTML(txt=''){return `<div class="ligne-dyn"><textarea placeholder="Décris la victoire / le bon coup…">${echapper(txt)}</textarea><button class="btn-x" type="button" onclick="this.closest('.ligne-dyn').remove()">×</button></div>`;}
+function suiviHTML(txt='',fait=false,echeance=''){return `<div class="ligne-suivi"><textarea placeholder="Action à faire / à qui…">${echapper(txt)}</textarea><div class="suivi-sous"><button type="button" class="btn-statut ${fait?'regle':''}" onclick="basculerStatut(this,'suivi')" data-statut="${fait?'regle':'ouvert'}">${fait?'Fait':'À faire'}</button><input type="date" class="suivi-ech" value="${echapper(echeance)}" aria-label="Échéance"><button class="btn-x" type="button" onclick="this.closest('.ligne-suivi').remove()">×</button></div></div>`;}
+function basculerStatut(btn,type){const o=btn.dataset.statut==='ouvert';btn.dataset.statut=o?'regle':'ouvert';btn.textContent=o?(type==='suivi'?'Fait':'Réglé'):(type==='suivi'?'À faire':'Ouvert');btn.classList.toggle('regle',o);}
+function ajLigne(btn,type){
+  const bloc=btn.closest('.bloc-equipe');
+  if(type==='enjeu') bloc.querySelector('.js-enjeux').insertAdjacentHTML('beforeend',enjeuHTML());
+  if(type==='victoire') bloc.querySelector('.js-victoires').insertAdjacentHTML('beforeend',victoireHTML());
+  if(type==='suivi') bloc.querySelector('.js-suivis').insertAdjacentHTML('beforeend',suiviHTML());
+}
+function choisirClimat(chip){
+  const bloc=chip.closest('.bloc-equipe');
   const on=chip.classList.contains('on');
-  document.querySelectorAll('#f-climat-chips .chip').forEach(c=>c.classList.remove('on'));
-  if(!on){chip.classList.add('on');climatChoisi=chip.dataset.c;}else climatChoisi='';
-});
-
-/* ---- Formulaire ---- */
-function reinitFormulaire(){
-  editionId=null;
-  document.getElementById('titre-form').textContent='Nouvelle entrée';
-  document.getElementById('btn-annuler-edit').style.display='none';
-  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
-  document.getElementById('f-equipe').value='';
-  document.getElementById('f-notes').value='';
-  climatChoisi='';
-  document.querySelectorAll('#f-climat-chips .chip').forEach(c=>c.classList.remove('on'));
-  document.getElementById('f-enjeux').innerHTML='';
-  document.getElementById('f-victoires').innerHTML='';
-  document.getElementById('f-suivis').innerHTML='';
-  ajouterEnjeu();ajouterVictoire();ajouterSuivi();
-  photosForm=[];rendrePhotosForm();
-  if(projetsCache.filter(p=>p.actif!==false).length){const a=projetsCache.filter(p=>p.actif!==false)[0];document.getElementById('f-projet').value=a.id;}
+  bloc.querySelectorAll('.js-climat-chips .chip').forEach(c=>c.classList.remove('on'));
+  bloc.querySelector('.js-climat').value = on?'':chip.dataset.c;
+  if(!on) chip.classList.add('on');
 }
 
+/* ---------- Blocs équipe ---------- */
+function toggleBloc(tete){tete.closest('.bloc-equipe').classList.toggle('ferme');}
+function majTeteBloc(el){
+  const bloc=el.closest('.bloc-equipe');
+  const eq=bloc.querySelector('.js-equipe').value.trim();
+  const sel=bloc.querySelector('.js-projet');
+  const proj=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:'';
+  bloc.querySelector('.bt-nom').textContent = eq || 'Équipe';
+  bloc.querySelector('.bt-sous').textContent = proj && proj.indexOf('Aucun')<0 ? proj : 'Choisis un chantier';
+}
+function creerBloc(data){
+  const b=data?normBloc(data):normBloc({});
+  const el=document.createElement('div');
+  el.className='bloc-equipe';
+  el.dataset.bloc=b.id;
+  blocPhotos[b.id]=(b.photos||[]).slice();
+  const chips=['Excellent','Bon','Correct','Tendu','Difficile'].map(c=>`<span class="chip ${b.climat===c?'on':''}" data-c="${c}" onclick="choisirClimat(this)">${c}</span>`).join('');
+  el.innerHTML=`
+    <div class="bloc-tete" onclick="toggleBloc(this)">
+      <div class="bt-txt"><div class="bt-nom">Équipe</div><div class="bt-sous">Choisis un chantier</div></div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="bloc-corps">
+      <label class="champ" style="margin-top:12px"><span class="lbl">Chantier</span>
+        <select class="js-projet" onchange="majTeteBloc(this)">${optionsProjets(b.projetId)}</select></label>
+      <div class="paire">
+        <label class="champ"><span class="lbl">Équipe / contremaître</span>
+          <input type="text" class="js-equipe" list="dl-equipes" placeholder="Ex. Équipe A – J. Tremblay" value="${echapper(b.equipe)}" oninput="majTeteBloc(this)"></label>
+      </div>
+      <label class="champ"><span class="lbl">Sous-code <span style="text-transform:none;font-weight:600;color:var(--muet)">— optionnel</span></span>
+        <input type="text" class="js-souscode" list="dl-souscodes" placeholder="Ex. imputation, phase, secteur, no séq. HQ…" value="${echapper(b.sousCode)}"></label>
+
+      <div class="sous-titre">Climat de l'équipe</div>
+      <div class="chips js-climat-chips">${chips}</div>
+      <input type="hidden" class="js-climat" value="${echapper(b.climat)}">
+
+      <div class="sous-titre enj">⚠ Enjeux</div>
+      <div class="js-enjeux">${(b.enjeux||[]).map(x=>enjeuHTML(x.txt,x.statut)).join('')}</div>
+      <button class="btn-ajout ajout-enjeu" type="button" onclick="ajLigne(this,'enjeu')">+ Ajouter un enjeu</button>
+
+      <div class="sous-titre vic">★ Victoires</div>
+      <div class="js-victoires">${(b.victoires||[]).map(x=>victoireHTML(x)).join('')}</div>
+      <button class="btn-ajout ajout-victoire" type="button" onclick="ajLigne(this,'victoire')">+ Ajouter une victoire</button>
+
+      <div class="sous-titre">Suivis / actions à faire</div>
+      <div class="js-suivis">${normSuivis(b.suivis).map(x=>suiviHTML(x.txt,x.fait,x.echeance)).join('')}</div>
+      <button class="btn-ajout ajout-neutre" type="button" onclick="ajLigne(this,'suivi')">+ Ajouter un suivi</button>
+
+      <div class="sous-titre">Notes</div>
+      <label class="champ"><textarea class="js-notes" placeholder="Observations sur cette équipe…">${echapper(b.notes)}</textarea></label>
+
+      <div class="sous-titre">📷 Photos <span style="text-transform:none;font-weight:600;color:var(--muet)">— optionnel</span></div>
+      <div class="js-photos photo-grille" style="margin-bottom:10px"></div>
+      <button class="btn-ajout ajout-neutre" type="button" onclick="this.parentNode.querySelector('.js-photo-input').click()">+ Ajouter une photo</button>
+      <input type="file" class="js-photo-input" accept="image/*" multiple style="display:none" onchange="ajouterPhotosBloc(this)">
+
+      <button class="btn-retirer" type="button" onclick="retirerBloc(this)">Retirer cette équipe</button>
+    </div>`;
+  document.getElementById('f-blocs').appendChild(el);
+  majTeteBloc(el.querySelector('.js-equipe'));
+  rendrePhotosBloc(b.id);
+  return el;
+}
+function ajouterBloc(){
+  if(!projetsCache.filter(p=>p.actif!==false).length){toast('Crée d\'abord un chantier 📁');allerA('projets');return;}
+  document.querySelectorAll('#f-blocs .bloc-equipe').forEach(x=>x.classList.add('ferme'));
+  const el=creerBloc();
+  el.classList.remove('ferme');
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function retirerBloc(btn){
+  const el=btn.closest('.bloc-equipe');
+  if(document.querySelectorAll('#f-blocs .bloc-equipe').length<=1){toast('Il faut au moins une équipe');return;}
+  if(!confirm('Retirer cette équipe de la journée ?'))return;
+  delete blocPhotos[el.dataset.bloc];
+  el.remove();
+}
+function lireBloc(el){
+  const enjeux=[...el.querySelectorAll('.js-enjeux .ligne-dyn')].map(l=>({txt:l.querySelector('textarea').value.trim(),statut:l.querySelector('.btn-statut').dataset.statut})).filter(x=>x.txt);
+  const victoires=[...el.querySelectorAll('.js-victoires .ligne-dyn textarea')].map(t=>t.value.trim()).filter(Boolean);
+  const suivis=[...el.querySelectorAll('.js-suivis .ligne-suivi')].map(l=>({txt:l.querySelector('textarea').value.trim(),fait:l.querySelector('.btn-statut').dataset.statut==='regle',echeance:l.querySelector('.suivi-ech').value})).filter(x=>x.txt);
+  return {
+    id:el.dataset.bloc,
+    projetId:el.querySelector('.js-projet').value,
+    equipe:el.querySelector('.js-equipe').value.trim(),
+    sousCode:el.querySelector('.js-souscode').value.trim(),
+    climat:el.querySelector('.js-climat').value,
+    enjeux,victoires,suivis,
+    notes:el.querySelector('.js-notes').value.trim(),
+    photos:(blocPhotos[el.dataset.bloc]||[]).slice()
+  };
+}
+
+/* ---------- Photos ---------- */
+async function compresserImage(file){
+  const maxDim=1400,q=0.7;let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}
+  catch(_){bmp=await new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(file);});}
+  let w=bmp.width,h=bmp.height;
+  if(w>h&&w>maxDim){h=Math.round(h*maxDim/w);w=maxDim;}else if(h>=w&&h>maxDim){w=Math.round(w*maxDim/h);h=maxDim;}
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bmp,0,0,w,h);
+  if(bmp.close)bmp.close();
+  return cv.toDataURL('image/jpeg',q);
+}
+async function ajouterPhotosBloc(input){
+  const bloc=input.closest('.bloc-equipe'), id=bloc.dataset.bloc;
+  const files=[...input.files];input.value='';
+  if(!files.length)return;
+  toast(files.length>1?'Compression des photos…':'Compression de la photo…');
+  blocPhotos[id]=blocPhotos[id]||[];
+  for(const f of files){if(!f.type.startsWith('image/'))continue;try{blocPhotos[id].push(await compresserImage(f));}catch(e){console.error(e);}}
+  rendrePhotosBloc(id);
+  toast('Photo'+(files.length>1?'s ajoutées':' ajoutée')+' ✓');
+}
+function rendrePhotosBloc(id){
+  const bloc=document.querySelector(`.bloc-equipe[data-bloc="${id}"]`);if(!bloc)return;
+  bloc.querySelector('.js-photos').innerHTML=(blocPhotos[id]||[]).map((src,i)=>
+    `<div class="photo-vig"><img src="${src}" onclick="lightbox(blocPhotos['${id}'][${i}])"><button type="button" class="photo-x" onclick="retirerPhotoBloc('${id}',${i})">×</button></div>`).join('');
+}
+function retirerPhotoBloc(id,i){blocPhotos[id].splice(i,1);rendrePhotosBloc(id);}
+function voirPhotoDetail(bi,i){lightbox(photosDetailMap[bi][i]);}
+function lightbox(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('on');}
+function fermerLightbox(){document.getElementById('lightbox').classList.remove('on');}
+
+/* ---------- Formulaire journée ---------- */
+async function reinitFormulaire(){
+  editionId=null;blocPhotos={};
+  document.getElementById('titre-form').textContent="Journée d'aujourd'hui";
+  document.getElementById('btn-annuler-edit').style.display='none';
+  document.getElementById('f-date').value=auj();
+  document.getElementById('f-blocs').innerHTML='';
+  // s'il existe déjà une journée pour aujourd'hui, on la continue
+  const journees=await tousLes('journees');
+  const dejaAuj=journees.find(j=>j.date===auj());
+  if(dejaAuj){ chargerJournee(dejaAuj,true); }
+  else if(projetsCache.filter(p=>p.actif!==false).length){ creerBloc(); }
+}
+function chargerJournee(jour,estAuj){
+  editionId=jour.id;blocPhotos={};
+  document.getElementById('titre-form').textContent=estAuj?"Journée d'aujourd'hui — modification":('Journée du '+dateFr(jour.date));
+  document.getElementById('btn-annuler-edit').style.display='flex';
+  document.getElementById('f-date').value=jour.date;
+  document.getElementById('f-blocs').innerHTML='';
+  (jour.equipes||[]).forEach((b,i)=>{const el=creerBloc(b);if(i>0)el.classList.add('ferme');});
+}
 async function sauvegarder(){
-  const projetId=document.getElementById('f-projet').value;
-  if(!projetId){toast('Crée d\'abord un projet 📁');allerA('projets');return;}
   const date=document.getElementById('f-date').value;
   if(!date){toast('Mets une date');return;}
-  const entree={
-    id:editionId||uid(), projetId, date,
-    equipe:document.getElementById('f-equipe').value.trim(),
-    climat:climatChoisi,
-    enjeux:lireEnjeux(),
-    victoires:lireListe('f-victoires'),
-    suivis:lireSuivis(),
-    photos:photosForm.slice(),
-    notes:document.getElementById('f-notes').value.trim(),
-    majLe:Date.now()
-  };
-  if(editionId){const anc=await tousLes('entrees');const v=anc.find(x=>x.id===editionId);entree.creeLe=v?v.creeLe:Date.now();}
-  else entree.creeLe=Date.now();
-  await mettre('entrees',entree);
-  toast(editionId?'Entrée modifiée ✓':'Entrée enregistrée ✓');
-  reinitFormulaire();
+  const els=[...document.querySelectorAll('#f-blocs .bloc-equipe')];
+  const blocs=els.map(lireBloc).filter(b=>b.projetId);
+  if(!blocs.length){toast('Ajoute au moins une équipe avec un chantier');return;}
+  const journees=await tousLes('journees');
+  let jour;
+  if(editionId){ jour=journees.find(j=>j.id===editionId)||{id:editionId,creeLe:Date.now()}; jour.date=date; jour.equipes=blocs; }
+  else{
+    const exist=journees.find(j=>j.date===date);
+    if(exist){ jour=exist; jour.equipes=(exist.equipes||[]).concat(blocs); }
+    else jour={id:uid(),date,equipes:blocs,creeLe:Date.now()};
+  }
+  jour.majLe=Date.now();
+  await mettre('journees',jour);
+  editionId=null;
+  toast('Journée enregistrée ✓');
+  await majDatalists();
   allerA('journal');
 }
 
-async function modifier(id){
-  const e=(await tousLes('entrees')).find(x=>x.id===id);if(!e)return;
-  fermerModale();allerA('nouveau');
-  editionId=id;
-  document.getElementById('titre-form').textContent='Modifier l\'entrée';
-  document.getElementById('btn-annuler-edit').style.display='flex';
-  document.getElementById('f-projet').value=e.projetId;
-  document.getElementById('f-date').value=e.date;
-  document.getElementById('f-equipe').value=e.equipe||'';
-  document.getElementById('f-notes').value=e.notes||'';
-  climatChoisi=e.climat||'';
-  document.querySelectorAll('#f-climat-chips .chip').forEach(c=>c.classList.toggle('on',c.dataset.c===e.climat));
-  document.getElementById('f-enjeux').innerHTML='';
-  document.getElementById('f-victoires').innerHTML='';
-  document.getElementById('f-suivis').innerHTML='';
-  (e.enjeux&&e.enjeux.length?e.enjeux:[]).forEach(x=>ajouterEnjeu(x.txt,x.statut));
-  (e.victoires&&e.victoires.length?e.victoires:[]).forEach(x=>ajouterVictoire(x));
-  normSuivis(e.suivis).forEach(x=>ajouterSuivi(x.txt,x.fait,x.echeance));
-  photosForm=(e.photos||[]).slice();rendrePhotosForm();
-  if(!document.querySelector('#f-enjeux .ligne-dyn')) ajouterEnjeu();
-  if(!document.querySelector('#f-victoires .ligne-dyn')) ajouterVictoire();
-  if(!document.querySelector('#f-suivis .ligne-suivi')) ajouterSuivi();
-}
-
-/* ---- Journal ---- */
+/* ---------- Journal ---------- */
+function blocsFiltres(jour,fP,fE,fS){return (jour.equipes||[]).filter(b=>(!fP||b.projetId===fP)&&(!fE||b.equipe===fE)&&(!fS||b.sousCode===fS));}
 async function rendreJournal(){
-  const entrees=(await tousLes('entrees')).sort((a,b)=>b.date.localeCompare(a.date)||b.majLe-a.majLe);
-
+  const journees=(await tousLes('journees')).sort((a,b)=>b.date.localeCompare(a.date)||(b.majLe||0)-(a.majLe||0));
   const fp=document.getElementById('filtre-projet');const vfp=fp.value;
-  fp.innerHTML='<option value="">Tous les projets</option>'+projetsCache.map(p=>`<option value="${p.id}">${echapper(p.numero||p.nom)}</option>`).join('');
+  fp.innerHTML='<option value="">Tous les chantiers</option>'+projetsCache.map(p=>`<option value="${p.id}">${echapper(p.numero||p.nom)}</option>`).join('');
   fp.value=vfp;
-
+  const eqs=new Set(),scs=new Set();
+  journees.forEach(j=>(j.equipes||[]).forEach(b=>{if(b.equipe)eqs.add(b.equipe);if(b.sousCode)scs.add(b.sousCode);}));
   const fe=document.getElementById('filtre-equipe');const vfe=fe.value;
-  const equipes=[...new Set(entrees.map(e=>e.equipe).filter(Boolean))].sort();
-  fe.innerHTML='<option value="">Toutes les équipes</option>'+equipes.map(eq=>`<option value="${echapper(eq)}">${echapper(eq)}</option>`).join('');
-  fe.value=vfe;
+  fe.innerHTML='<option value="">Toutes les équipes</option>'+[...eqs].sort().map(x=>`<option value="${echapper(x)}">${echapper(x)}</option>`).join('');fe.value=vfe;
+  const fs=document.getElementById('filtre-souscode');const vfs=fs.value;
+  fs.innerHTML='<option value="">Tous les sous-codes</option>'+[...scs].sort().map(x=>`<option value="${echapper(x)}">${echapper(x)}</option>`).join('');fs.value=vfs;
 
-  const filtreP=fp.value, filtreE=fe.value, filtreM=document.getElementById('filtre-mois').value;
-  const f=entrees.filter(e=>(!filtreP||e.projetId===filtreP)&&(!filtreE||e.equipe===filtreE)&&(!filtreM||e.date.startsWith(filtreM)));
+  const fP=fp.value,fE=fe.value,fS=fs.value,fM=document.getElementById('filtre-mois').value;
+  const jours=journees.filter(j=>(!fM||j.date.startsWith(fM))&&blocsFiltres(j,fP,fE,fS).length);
 
   let ouverts=0,vics=0;
-  f.forEach(e=>{ouverts+=(e.enjeux||[]).filter(x=>x.statut==='ouvert').length;vics+=(e.victoires||[]).length;});
+  jours.forEach(j=>blocsFiltres(j,fP,fE,fS).forEach(b=>{ouverts+=(b.enjeux||[]).filter(x=>x.statut==='ouvert').length;vics+=(b.victoires||[]).length;}));
   document.getElementById('resume').innerHTML=
     `<div class="stat enjeux"><div class="n mono">${ouverts}</div><div class="l">Enjeux ouverts</div></div>
      <div class="stat victoires"><div class="n mono">${vics}</div><div class="l">Victoires</div></div>`;
 
   const c=document.getElementById('liste-journal');
-  if(!f.length){
-    c.innerHTML=`<div class="vide"><div class="gros">📖</div><p><b>Aucune entrée</b></p><p>${entrees.length?'Rien pour ce filtre.':'Commence dans l\'onglet Nouveau.'}</p></div>`;
-    return;
-  }
-  c.innerHTML=f.map(e=>{
-    const nbEnj=(e.enjeux||[]).length, nbOuv=(e.enjeux||[]).filter(x=>x.statut==='ouvert').length, nbVic=(e.victoires||[]).length;
-    const nbAf=normSuivis(e.suivis).filter(x=>!x.fait).length;
-    return `<div class="entree" onclick="voir('${e.id}')">
-      <div class="e-haut"><span class="e-date">${dateFr(e.date)}</span><span class="e-proj">${echapper(nomProjet(e.projetId))}</span></div>
-      ${e.equipe?`<div class="e-equipe">👷 <b>${echapper(e.equipe)}</b></div>`:''}
-      <div class="e-pills">
-        ${e.climat?`<span class="pill climat">${echapper(e.climat)}</span>`:''}
-        ${nbEnj?`<span class="pill enjeu">⚠ ${nbEnj} enjeu${nbEnj>1?'x':''}${nbOuv?` · ${nbOuv} ouvert${nbOuv>1?'s':''}`:''}</span>`:''}
-        ${nbVic?`<span class="pill victoire">★ ${nbVic} victoire${nbVic>1?'s':''}</span>`:''}
-        ${nbAf?`<span class="pill suivi">📌 ${nbAf} à faire</span>`:''}
-      </div>
-    </div>`;
+  if(!jours.length){c.innerHTML=`<div class="vide"><div class="gros">📖</div><p><b>Aucune journée</b></p><p>${journees.length?'Rien pour ce filtre.':'Commence dans l\'onglet Journée.'}</p></div>`;return;}
+  c.innerHTML=jours.map(j=>{
+    const bl=blocsFiltres(j,fP,fE,fS);
+    let enj=0,ouv=0,vic=0,af=0;
+    bl.forEach(b=>{enj+=(b.enjeux||[]).length;ouv+=(b.enjeux||[]).filter(x=>x.statut==='ouvert').length;vic+=(b.victoires||[]).length;af+=normSuivis(b.suivis).filter(x=>!x.fait).length;});
+    const eqChips=bl.map(b=>`<span class="j-eq">${echapper(b.equipe||'Équipe')} <span class="sc">${echapper(nomProjet(b.projetId))}</span>${b.sousCode?` · ${echapper(b.sousCode)}`:''}</span>`).join('');
+    return `<div class="jour" onclick="voirJournee('${j.id}')">
+      <div class="j-haut"><span class="j-date">${dateLongue(j.date)}</span><span class="j-nb">${bl.length} équipe${bl.length>1?'s':''}</span></div>
+      <div class="j-equipes">${eqChips}</div>
+      <div class="j-pills">
+        ${enj?`<span class="pill enjeu">⚠ ${enj}${ouv?` · ${ouv} ouvert${ouv>1?'s':''}`:''}</span>`:''}
+        ${vic?`<span class="pill victoire">★ ${vic}</span>`:''}
+        ${af?`<span class="pill suivi">📌 ${af} à faire</span>`:''}
+      </div></div>`;
   }).join('');
 }
 
-/* ---- Détail ---- */
-async function voir(id){
-  const e=(await tousLes('entrees')).find(x=>x.id===id);if(!e)return;
-  const p=projetComplet(e.projetId);
-  document.getElementById('md-titre').textContent=dateFr(e.date);
-  let h=`<div class="detail-bloc">
-    <div class="dl-row"><span class="k">Projet</span><span class="v">${echapper(p.numero||'')} ${echapper(p.nom||'')}</span></div>
-    ${e.equipe?`<div class="dl-row"><span class="k">Équipe</span><span class="v">${echapper(e.equipe)}</span></div>`:''}
-    ${e.climat?`<div class="dl-row"><span class="k">Climat</span><span class="v">${echapper(e.climat)}</span></div>`:''}
-  </div>`;
-  const enj=e.enjeux||[];
-  if(enj.length){h+=`<div class="detail-bloc"><h3 class="enj">⚠ Enjeux</h3>${enj.map(x=>`<div class="item-liste"><span class="txt">${echapper(x.txt)}</span><span class="tag ${x.statut==='regle'?'regle':'ouvert'}">${x.statut==='regle'?'Réglé':'Ouvert'}</span></div>`).join('')}</div>`;}
-  const vic=e.victoires||[];
-  if(vic.length){h+=`<div class="detail-bloc"><h3 class="vic">★ Victoires</h3>${vic.map(x=>`<div class="item-liste"><span class="txt">${echapper(x)}</span></div>`).join('')}</div>`;}
-  const sv=normSuivis(e.suivis);
-  if(sv.length){const auj=new Date().toISOString().slice(0,10);
-    h+=`<div class="detail-bloc"><h3 class="neu">Suivis / actions</h3>${sv.map(x=>{
-      const retard=x.echeance&&!x.fait&&x.echeance<auj;
-      const ech=x.echeance?`<span class="tag" style="${retard?'background:var(--enjeu-bg);color:var(--enjeu)':'background:#eef0f2;color:var(--asphalte)'}">${retard?'⏰ ':''}${dateFr(x.echeance)}</span>`:(x.fait?'':'<span class="tag ouvert">À faire</span>');
-      return `<div class="item-liste"><span class="txt" style="${x.fait?'text-decoration:line-through;color:var(--muet)':''}">${x.fait?'☑':'▢'} ${echapper(x.txt)}</span>${x.fait?'':ech}</div>`;
-    }).join('')}</div>`;}
-  if(e.notes){h+=`<div class="detail-bloc"><h3 class="neu">Notes</h3><div class="contenu">${echapper(e.notes)}</div></div>`;}
-  photosDetail=e.photos||[];
-  if(photosDetail.length){h+=`<div class="detail-bloc"><h3 class="neu">📷 Photos</h3><div class="photo-grille">${photosDetail.map((src,i)=>`<div class="photo-vig"><img src="${src}" onclick="voirPhotoDetail(${i})"></div>`).join('')}</div></div>`;}
+/* ---------- Détail journée ---------- */
+async function voirJournee(id){
+  const j=(await tousLes('journees')).find(x=>x.id===id);if(!j)return;
+  document.getElementById('md-titre').textContent=dateLongue(j.date);
+  photosDetailMap={};
+  let h='';
+  (j.equipes||[]).forEach((b,bi)=>{
+    photosDetailMap[bi]=b.photos||[];
+    h+=`<div class="detail-eqtete">${echapper(b.equipe||'Équipe')} — ${echapper(nomProjet(b.projetId))}
+        ${b.sousCode?`<span class="sc"> · ${echapper(b.sousCode)}</span>`:''}${b.climat?`<span class="cl"> · ${echapper(b.climat)}</span>`:''}</div>`;
+    const enj=b.enjeux||[];
+    if(enj.length)h+=`<div class="detail-bloc"><h3 class="enj">⚠ Enjeux</h3>${enj.map(x=>`<div class="item-liste"><span class="txt">${echapper(x.txt)}</span><span class="tag ${x.statut==='regle'?'regle':'ouvert'}">${x.statut==='regle'?'Réglé':'Ouvert'}</span></div>`).join('')}</div>`;
+    const vic=b.victoires||[];
+    if(vic.length)h+=`<div class="detail-bloc"><h3 class="vic">★ Victoires</h3>${vic.map(x=>`<div class="item-liste"><span class="txt">${echapper(x)}</span></div>`).join('')}</div>`;
+    const sv=normSuivis(b.suivis);
+    if(sv.length){const a=auj();h+=`<div class="detail-bloc"><h3 class="neu">Suivis / actions</h3>${sv.map(x=>{const ret=x.echeance&&!x.fait&&x.echeance<a;const ech=x.echeance?`<span class="tag" style="${ret?'background:var(--enjeu-bg);color:var(--enjeu)':'background:#eef0f2;color:var(--asphalte)'}">${ret?'⏰ ':''}${dateFr(x.echeance)}</span>`:(x.fait?'':'<span class="tag ouvert">À faire</span>');return `<div class="item-liste"><span class="txt" style="${x.fait?'text-decoration:line-through;color:var(--muet)':''}">${x.fait?'☑':'▢'} ${echapper(x.txt)}</span>${x.fait?'':ech}</div>`;}).join('')}</div>`;}
+    if(b.notes)h+=`<div class="detail-bloc"><h3 class="neu">Notes</h3><div class="contenu">${echapper(b.notes)}</div></div>`;
+    if((b.photos||[]).length)h+=`<div class="detail-bloc"><h3 class="neu">📷 Photos</h3><div class="photo-grille">${b.photos.map((src,i)=>`<div class="photo-vig"><img src="${src}" onclick="voirPhotoDetail(${bi},${i})"></div>`).join('')}</div></div>`;
+  });
   h+=`<div class="actions-detail">
-    <button class="btn btn-sombre petit" style="width:100%" onclick="imprimerEntree('${e.id}')">🖨 PDF</button>
-    <button class="btn btn-secondaire petit" style="width:100%" onclick="modifier('${e.id}')">✎ Modifier</button>
-    <button class="btn btn-danger petit" style="width:100%" onclick="supprimerEntree('${e.id}')">🗑</button>
+    <button class="btn btn-sombre petit" style="width:100%" onclick="imprimerJournee('${j.id}')">🖨 PDF</button>
+    <button class="btn btn-secondaire petit" style="width:100%" onclick="modifierJournee('${j.id}')">✎ Modifier</button>
+    <button class="btn btn-danger petit" style="width:100%" onclick="supprimerJournee('${j.id}')">🗑</button>
   </div>`;
   document.getElementById('md-corps').innerHTML=h;
   document.getElementById('modale').classList.add('on');
 }
 function fermerModale(){document.getElementById('modale').classList.remove('on');}
-async function supprimerEntree(id){if(!confirm('Supprimer cette entrée ? Définitif.'))return;await supprimer('entrees',id);fermerModale();toast('Supprimé');rendreJournal();}
+async function modifierJournee(id){
+  const j=(await tousLes('journees')).find(x=>x.id===id);if(!j)return;
+  fermerModale();allerA('nouveau');chargerJournee(j,j.date===auj());
+}
+async function supprimerJournee(id){if(!confirm('Supprimer toute cette journée ? Définitif.'))return;await supprimer('journees',id);fermerModale();toast('Journée supprimée');rendreJournal();}
 
-/* ---- Tableau des suivis ---- */
+/* ---------- Suivis ---------- */
 async function rendreSuivis(){
-  const entrees=await tousLes('entrees');
-  // remplir filtres
+  const journees=await tousLes('journees');
   const fp=document.getElementById('filtre-s-projet');const vfp=fp.value;
-  fp.innerHTML='<option value="">Tous les projets</option>'+projetsCache.map(p=>`<option value="${p.id}">${echapper(p.numero||p.nom)}</option>`).join('');
-  fp.value=vfp;
+  fp.innerHTML='<option value="">Tous les chantiers</option>'+projetsCache.map(p=>`<option value="${p.id}">${echapper(p.numero||p.nom)}</option>`).join('');fp.value=vfp;
+  const eqs=new Set(),scs=new Set();
+  journees.forEach(j=>(j.equipes||[]).forEach(b=>{if(b.equipe)eqs.add(b.equipe);if(b.sousCode)scs.add(b.sousCode);}));
   const fe=document.getElementById('filtre-s-equipe');const vfe=fe.value;
-  const equipes=[...new Set(entrees.map(e=>e.equipe).filter(Boolean))].sort();
-  fe.innerHTML='<option value="">Toutes les équipes</option>'+equipes.map(eq=>`<option value="${echapper(eq)}">${echapper(eq)}</option>`).join('');
-  fe.value=vfe;
+  fe.innerHTML='<option value="">Toutes les équipes</option>'+[...eqs].sort().map(x=>`<option value="${echapper(x)}">${echapper(x)}</option>`).join('');fe.value=vfe;
+  const fs=document.getElementById('filtre-s-souscode');const vfs=fs.value;
+  fs.innerHTML='<option value="">Tous les sous-codes</option>'+[...scs].sort().map(x=>`<option value="${echapper(x)}">${echapper(x)}</option>`).join('');fs.value=vfs;
 
-  const filtreP=fp.value, filtreE=fe.value, montrerFaits=document.getElementById('filtre-s-done').checked;
-
-  // aplatir tous les suivis avec leur provenance
+  const fP=fp.value,fE=fe.value,fS=fs.value,montrerFaits=document.getElementById('filtre-s-done').checked;
   let items=[];
-  entrees.forEach(e=>{
-    if(filtreP&&e.projetId!==filtreP)return;
-    if(filtreE&&e.equipe!==filtreE)return;
-    normSuivis(e.suivis).forEach((s,idx)=>items.push({entreeId:e.id,idx,txt:s.txt,fait:s.fait,echeance:s.echeance,date:e.date,projetId:e.projetId,equipe:e.equipe}));
-  });
-
-  const auj=new Date().toISOString().slice(0,10);
+  journees.forEach(j=>(j.equipes||[]).forEach((b,bi)=>{
+    if(fP&&b.projetId!==fP)return;
+    if(fE&&b.equipe!==fE)return;
+    if(fS&&b.sousCode!==fS)return;
+    normSuivis(b.suivis).forEach((s,si)=>items.push({jourId:j.id,bi,si,txt:s.txt,fait:s.fait,echeance:s.echeance,date:j.date,projetId:b.projetId,equipe:b.equipe}));
+  }));
+  const a=auj();
   const aFaire=items.filter(i=>!i.fait).length;
-  const retards=items.filter(i=>!i.fait&&i.echeance&&i.echeance<auj).length;
+  const retards=items.filter(i=>!i.fait&&i.echeance&&i.echeance<a).length;
   const faits=items.filter(i=>i.fait).length;
   document.getElementById('resume-suivis').innerHTML=
     `<div class="stat" style="border-left:5px solid var(--hiviz)"><div class="n mono" style="color:var(--hiviz-fonce)">${aFaire}</div><div class="l">À faire</div></div>
      <div class="stat enjeux"><div class="n mono">${retards}</div><div class="l">En retard</div></div>
      <div class="stat victoires"><div class="n mono">${faits}</div><div class="l">Faites</div></div>`;
-
   if(!montrerFaits) items=items.filter(i=>!i.fait);
-
   const c=document.getElementById('liste-suivis');
-  if(!items.length){
-    c.innerHTML=`<div class="vide"><div class="gros">📌</div><p><b>${aFaire?'Rien à afficher':'Aucune action à faire'}</b></p><p>${aFaire?'Coche « Afficher les actions faites » pour voir les autres.':'Les suivis ajoutés dans tes entrées apparaîtront ici.'}</p></div>`;
-    return;
-  }
-  // grouper par projet, trier par date croissante
-  const grpOrdre=[...new Set(items.map(i=>i.projetId))].sort((a,b)=>nomProjet(a).localeCompare(nomProjet(b)));
+  if(!items.length){c.innerHTML=`<div class="vide"><div class="gros">📌</div><p><b>${aFaire?'Rien à afficher':'Aucune action à faire'}</b></p><p>${aFaire?'Coche « Afficher les actions faites » pour voir les autres.':'Les suivis ajoutés dans tes journées apparaîtront ici.'}</p></div>`;return;}
+  const grp=[...new Set(items.map(i=>i.projetId))].sort((x,y)=>nomProjet(x).localeCompare(nomProjet(y)));
   let html='';
-  grpOrdre.forEach(pid=>{
-    const p=projetComplet(pid);
-    const lignes=items.filter(i=>i.projetId===pid).sort((a,b)=>{
-      if(a.fait!==b.fait) return a.fait?1:-1;
-      if(!!a.echeance!==!!b.echeance) return a.echeance?-1:1;
-      if(a.echeance&&b.echeance&&a.echeance!==b.echeance) return a.echeance.localeCompare(b.echeance);
-      return a.date.localeCompare(b.date);
+  grp.forEach(pid=>{
+    const lignes=items.filter(i=>i.projetId===pid).sort((x,y)=>{
+      if(x.fait!==y.fait)return x.fait?1:-1;
+      if(!!x.echeance!==!!y.echeance)return x.echeance?-1:1;
+      if(x.echeance&&y.echeance&&x.echeance!==y.echeance)return x.echeance.localeCompare(y.echeance);
+      return x.date.localeCompare(y.date);
     });
-    html+=`<div class="grp-titre">${echapper(p.numero||p.nom||'Projet')}</div>`;
+    html+=`<div class="grp-titre">${echapper(nomProjet(pid))}</div>`;
     html+=lignes.map(i=>{
-      const retard=!i.fait&&i.echeance&&i.echeance<auj;
-      const ech=i.echeance?`<span class="ech ${retard?'retard':''}">${retard?'⏰ ':'📅 '}${dateFr(i.echeance)}</span>`:'';
-      return `<div class="suivi-row ${i.fait?'fait':''} ${retard?'retard':''}">
-        <button class="suivi-check ${i.fait?'fait':''}" onclick="basculerSuivi('${i.entreeId}',${i.idx})">${i.fait?'✓':''}</button>
+      const ret=!i.fait&&i.echeance&&i.echeance<a;
+      const ech=i.echeance?`<span class="ech ${ret?'retard':''}">${ret?'⏰ ':'📅 '}${dateFr(i.echeance)}</span>`:'';
+      return `<div class="suivi-row ${i.fait?'fait':''} ${ret?'retard':''}">
+        <button class="suivi-check ${i.fait?'fait':''}" onclick="basculerSuivi('${i.jourId}',${i.bi},${i.si})">${i.fait?'✓':''}</button>
         <div class="suivi-corps">
-          <div class="suivi-txt" onclick="voir('${i.entreeId}')">${echapper(i.txt)}</div>
+          <div class="suivi-txt" onclick="voirJournee('${i.jourId}')">${echapper(i.txt)}</div>
           <div class="suivi-meta">${i.equipe?`<span class="eq">👷 <b>${echapper(i.equipe)}</b></span>`:''}<span class="mono">${dateFr(i.date)}</span>${ech}</div>
-        </div>
-      </div>`;
+        </div></div>`;
     }).join('');
   });
   c.innerHTML=html;
 }
-async function basculerSuivi(entreeId,idx){
-  const e=(await tousLes('entrees')).find(x=>x.id===entreeId);if(!e)return;
-  const sv=normSuivis(e.suivis);
-  if(!sv[idx])return;
-  sv[idx].fait=!sv[idx].fait;
-  e.suivis=sv; e.majLe=Date.now();
-  await mettre('entrees',e);
-  rendreSuivis();
+async function basculerSuivi(jourId,bi,si){
+  const j=(await tousLes('journees')).find(x=>x.id===jourId);if(!j)return;
+  const sv=normSuivis(j.equipes[bi].suivis);if(!sv[si])return;
+  sv[si].fait=!sv[si].fait;j.equipes[bi].suivis=sv;j.majLe=Date.now();
+  await mettre('journees',j);rendreSuivis();
 }
 
-/* ---- Projets ---- */
-async function chargerProjets(){projetsCache=(await tousLes('projets')).sort((a,b)=>(a.numero||a.nom).localeCompare(b.numero||b.nom));remplirSelectProjet();}
-function remplirSelectProjet(){
-  const sel=document.getElementById('f-projet');const act=sel.value;
-  const actifs=projetsCache.filter(p=>p.actif!==false);
-  sel.innerHTML=actifs.length?actifs.map(p=>`<option value="${p.id}">${echapper(p.numero?p.numero+' – ':'')}${echapper(p.nom||'')}</option>`).join(''):'<option value="">— Aucun projet —</option>';
-  if(act)sel.value=act;
-}
+/* ---------- Projets ---------- */
+async function chargerProjets(){projetsCache=(await tousLes('projets')).sort((a,b)=>(a.numero||a.nom).localeCompare(b.numero||b.nom));}
 async function ajouterProjet(){
   const numero=document.getElementById('np-numero').value.trim();
   const nom=document.getElementById('np-nom').value.trim();
@@ -724,18 +684,18 @@ async function ajouterProjet(){
   if(!numero&&!nom){toast('Mets au moins un numéro ou un nom');return;}
   await mettre('projets',{id:uid(),numero,nom,client,actif:true,creeLe:Date.now()});
   document.getElementById('np-numero').value='';document.getElementById('np-nom').value='';document.getElementById('np-client').value='';
-  await chargerProjets();rendreProjets();toast('Projet créé ✓');
+  await chargerProjets();rendreProjets();toast('Chantier créé ✓');
 }
 async function rendreProjets(){
-  const entrees=await tousLes('entrees');
+  const journees=await tousLes('journees');
   const c=document.getElementById('liste-projets');
-  if(!projetsCache.length){c.innerHTML=`<div class="vide"><div class="gros">📁</div><p><b>Aucun projet</b></p><p>Crée ton premier projet ci-dessus.</p></div>`;return;}
+  if(!projetsCache.length){c.innerHTML=`<div class="vide"><div class="gros">📁</div><p><b>Aucun chantier</b></p><p>Crée ton premier chantier ci-dessus.</p></div>`;return;}
   c.innerHTML=projetsCache.map(p=>{
-    const n=entrees.filter(e=>e.projetId===p.id).length;
+    let n=0;journees.forEach(j=>(j.equipes||[]).forEach(b=>{if(b.projetId===p.id)n++;}));
     return `<div class="projet-item"><div class="pi-info">
       <div class="pi-num">${echapper(p.numero||'(sans numéro)')}${p.actif===false?'<span class="archive">Archivé</span>':''}</div>
       <div class="pi-nom">${echapper(p.nom||'')}${p.client?' · '+echapper(p.client):''}</div>
-      <div class="pi-compte">${n} entrée${n>1?'s':''}</div></div>
+      <div class="pi-compte">${n} bloc${n>1?'s':''}-équipe</div></div>
       <div class="pi-actions">
         ${n?`<button class="pi-btn" title="Exporter PDF" onclick="imprimerProjet('${p.id}')">🖨</button>`:''}
         <button class="pi-btn" title="${p.actif===false?'Réactiver':'Archiver'}" onclick="basculerArchive('${p.id}')">${p.actif===false?'↩':'📦'}</button>
@@ -744,58 +704,85 @@ async function rendreProjets(){
   }).join('');
 }
 async function basculerArchive(id){const p=projetsCache.find(x=>x.id===id);if(!p)return;p.actif=p.actif===false;await mettre('projets',p);await chargerProjets();rendreProjets();}
-async function supprimerProjet(id,n){if(n>0){toast('Supprime d\'abord ses '+n+' entrée(s)');return;}if(!confirm('Supprimer ce projet ?'))return;await supprimer('projets',id);await chargerProjets();rendreProjets();toast('Projet supprimé');}
+async function supprimerProjet(id,n){if(n>0){toast('Ce chantier a '+n+' bloc(s)-équipe rattachés');return;}if(!confirm('Supprimer ce chantier ?'))return;await supprimer('projets',id);await chargerProjets();rendreProjets();toast('Chantier supprimé');}
 
-/* ---- Réglages ---- */
+/* ---------- Réglages ---------- */
 async function chargerReglages(){const nom=await lireMeta('compagnie');if(nom){document.getElementById('hdr-compagnie').textContent=nom;document.getElementById('reg-compagnie').value=nom;}else document.getElementById('reg-compagnie').value=document.getElementById('hdr-compagnie').textContent;}
 async function enregistrerReglages(){const nom=document.getElementById('reg-compagnie').value.trim()||'Compagnie';await mettre('meta',{cle:'compagnie',valeur:nom});document.getElementById('hdr-compagnie').textContent=nom;toast('Enregistré ✓');}
 
-/* ---- Impression PDF ---- */
-function blocImpression(e){
-  const p=projetComplet(e.projetId);const compagnie=document.getElementById('hdr-compagnie').textContent;
-  const enj=e.enjeux||[],vic=e.victoires||[],sv=normSuivis(e.suivis);
-  let h=`<div class="imp-tete"><div><div class="t">Journal de direction</div><div class="c">${echapper(compagnie)}</div></div><div style="text-align:right"><div class="c"><b>${dateFr(e.date)}</b></div></div></div>
-    <div class="imp-proj">${echapper(p.numero||'')} — ${echapper(p.nom||'')}${p.client?' ('+echapper(p.client)+')':''}</div>
-    <div class="imp-meta"><b>Équipe :</b> ${echapper(e.equipe||'—')} &nbsp;·&nbsp; <b>Climat :</b> ${echapper(e.climat||'—')}</div>`;
+/* ---------- Impression ---------- */
+function blocImpression(b,dateStr){
+  const enj=b.enjeux||[],vic=b.victoires||[],sv=normSuivis(b.suivis);
+  let h=`<div class="imp-eq">${echapper(b.equipe||'Équipe')} — ${echapper(nomProjet(b.projetId))}${b.sousCode?' · '+echapper(b.sousCode):''}</div>`;
+  h+=`<div class="imp-meta">${dateStr?`<b>Date :</b> ${dateFr(dateStr)} &nbsp;·&nbsp; `:''}<b>Climat :</b> ${echapper(b.climat||'—')}</div>`;
   if(enj.length)h+=`<div class="imp-sec"><h3>Enjeux</h3><ul>${enj.map(x=>`<li>${echapper(x.txt)}<span class="st">${x.statut==='regle'?'Réglé':'Ouvert'}</span></li>`).join('')}</ul></div>`;
-  if(vic.length)h+=`<div class="imp-sec"><h3>Victoires / bons coups</h3><ul>${vic.map(x=>`<li>${echapper(x)}</li>`).join('')}</ul></div>`;
+  if(vic.length)h+=`<div class="imp-sec"><h3>Victoires</h3><ul>${vic.map(x=>`<li>${echapper(x)}</li>`).join('')}</ul></div>`;
   if(sv.length)h+=`<div class="imp-sec"><h3>Suivis / actions</h3><ul style="list-style:none;padding-left:0">${sv.map(x=>`<li>${x.fait?'☑':'☐'} ${echapper(x.txt)}${x.echeance?` <b>(éch. ${dateFr(x.echeance)})</b>`:''}</li>`).join('')}</ul></div>`;
-  if(e.notes)h+=`<div class="imp-sec"><h3>Notes</h3><div class="c">${echapper(e.notes)}</div></div>`;
-  if((e.photos||[]).length)h+=`<div class="imp-sec"><h3>Photos</h3><div class="imp-photo-grille">${e.photos.map(src=>`<img src="${src}">`).join('')}</div></div>`;
+  if(b.notes)h+=`<div class="imp-sec"><h3>Notes</h3><div class="c">${echapper(b.notes)}</div></div>`;
+  if((b.photos||[]).length)h+=`<div class="imp-sec"><h3>Photos</h3><div class="imp-photo-grille">${b.photos.map(src=>`<img src="${src}">`).join('')}</div></div>`;
   return h;
 }
-async function imprimerEntree(id){const e=(await tousLes('entrees')).find(x=>x.id===id);if(!e)return;document.getElementById('zone-impression').innerHTML=blocImpression(e);setTimeout(()=>window.print(),80);}
-async function imprimerProjet(projetId){
-  const entrees=(await tousLes('entrees')).filter(e=>e.projetId===projetId).sort((a,b)=>a.date.localeCompare(b.date));
-  if(!entrees.length){toast('Aucune entrée');return;}
-  document.getElementById('zone-impression').innerHTML=entrees.map((e,i)=>`<div class="${i<entrees.length-1?'imp-saut':''}">${blocImpression(e)}</div>`).join('');
+function enteteImpression(titre){const c=document.getElementById('hdr-compagnie').textContent;return `<div class="imp-tete"><div><div class="t">Journal de direction</div><div class="c">${echapper(c)}</div></div><div style="text-align:right"><div class="c"><b>${titre}</b></div></div></div>`;}
+async function imprimerJournee(id){
+  const j=(await tousLes('journees')).find(x=>x.id===id);if(!j)return;
+  document.getElementById('zone-impression').innerHTML=enteteImpression(dateLongue(j.date))+(j.equipes||[]).map(b=>blocImpression(b,'')).join('');
+  setTimeout(()=>window.print(),80);
+}
+async function imprimerProjet(pid){
+  const journees=(await tousLes('journees')).sort((a,b)=>a.date.localeCompare(b.date));
+  let blocs=[];journees.forEach(j=>(j.equipes||[]).forEach(b=>{if(b.projetId===pid)blocs.push({b,date:j.date});}));
+  if(!blocs.length){toast('Aucun bloc pour ce chantier');return;}
+  document.getElementById('zone-impression').innerHTML=enteteImpression(nomProjet(pid))+blocs.map(x=>blocImpression(x.b,x.date)).join('');
   setTimeout(()=>window.print(),80);
 }
 
-/* ---- Sauvegarde ---- */
+/* ---------- Sauvegarde ---------- */
 async function exporterSauvegarde(){
-  const data={version:1,exporteLe:new Date().toISOString(),projets:await tousLes('projets'),entrees:await tousLes('entrees'),compagnie:await lireMeta('compagnie')};
+  const data={version:2,exporteLe:new Date().toISOString(),projets:await tousLes('projets'),journees:await tousLes('journees'),compagnie:await lireMeta('compagnie')};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sauvegarde_journal_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sauvegarde_journal_'+auj()+'.json';a.click();URL.revokeObjectURL(a.href);
   toast('Sauvegarde téléchargée ✓');
 }
 function importerSauvegarde(input){
   const f=input.files[0];if(!f)return;const l=new FileReader();
   l.onload=async()=>{try{const data=JSON.parse(l.result);
-    if(!data.entrees&&!data.projets)throw new Error('format');
     if(!confirm('Restaurer cette sauvegarde ? Les éléments du même identifiant seront écrasés.')){input.value='';return;}
     for(const p of(data.projets||[]))await mettre('projets',p);
-    for(const e of(data.entrees||[]))await mettre('entrees',e);
+    if(data.journees&&data.journees.length){for(const j of data.journees)await mettre('journees',j);}
+    else if(data.entrees&&data.entrees.length){await migrerEntrees(data.entrees);}
     if(data.compagnie)await mettre('meta',{cle:'compagnie',valeur:data.compagnie});
     await chargerProjets();await chargerReglages();toast('Restauré ✓');allerA('journal');
-  }catch(err){toast('Fichier invalide');}input.value='';};
+  }catch(err){toast('Fichier invalide');console.error(err);}input.value='';};
   l.readAsText(f);
 }
 
-/* ---- Démarrage ---- */
+/* ---------- Migration ancien modèle -> journées ---------- */
+async function migrerEntrees(entrees){
+  const parDate={};
+  entrees.forEach(e=>{(parDate[e.date]=parDate[e.date]||[]).push(e);});
+  for(const date of Object.keys(parDate)){
+    const blocs=parDate[date].map(e=>normBloc({id:uid(),projetId:e.projetId,equipe:e.equipe,sousCode:e.sousCode,climat:e.climat,enjeux:e.enjeux,victoires:e.victoires,suivis:e.suivis,notes:e.notes,photos:e.photos}));
+    const creeLe=Math.min(...parDate[date].map(e=>e.creeLe||Date.now()));
+    await mettre('journees',{id:uid(),date,equipes:blocs,creeLe,majLe:Date.now()});
+  }
+}
+async function migrerSiBesoin(){
+  const journees=await tousLes('journees');
+  if(journees.length) return;
+  const vieux=await tousLes('entrees');
+  if(vieux.length){ await migrerEntrees(vieux); toast('Anciennes entrées migrées ✓'); }
+}
+
+/* ---------- Démarrage ---------- */
 (async function init(){
-  try{await ouvrirDB();await chargerReglages();await chargerProjets();reinitFormulaire();}
-  catch(e){document.body.innerHTML='<p style="padding:24px">Erreur : stockage local inaccessible. Essaie hors mode privé.</p>';console.error(e);}
+  try{
+    await ouvrirDB();
+    await chargerReglages();
+    await chargerProjets();
+    await migrerSiBesoin();
+    await reinitFormulaire();
+    await majDatalists();
+  }catch(e){document.body.innerHTML='<p style="padding:24px">Erreur : stockage local inaccessible. Essaie hors mode privé.</p>';console.error(e);}
 })();
 </script>
 </body>
