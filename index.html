@@ -23,6 +23,8 @@
   header{position:sticky;top:0;z-index:20;background:var(--asphalte);color:#fff;padding:calc(12px + var(--safe-top)) var(--pad) 12px;border-bottom:4px solid var(--hiviz);display:flex;align-items:center;justify-content:space-between;gap:12px}
   header .titre{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
   header .compagnie{font-size:12px;color:#a9b0ba;font-weight:600;margin-top:2px}
+  header .marque{display:flex;align-items:center;gap:10px;min-width:0}
+  header .logo{height:40px;width:auto;display:block;background:#fff;border-radius:5px;padding:3px;flex:0 0 auto}
   header .badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--hiviz);color:#241a00;padding:5px 9px;border-radius:6px}
   main{max-width:640px;margin:0 auto;padding:var(--pad)}
   .vue{display:none}.vue.active{display:block;animation:fade .2s ease}
@@ -168,6 +170,19 @@
   .toast{position:fixed;bottom:calc(88px + var(--safe-bot));left:50%;transform:translateX(-50%);background:var(--asphalte);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
   .toast.on{opacity:1}
 
+  .mini-btn{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;background:var(--asphalte);color:#fff;border:none;border-radius:7px;padding:6px 10px;cursor:pointer}
+  .jsel{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:2px solid var(--muet);margin-right:8px;font-size:14px;color:#fff;background:#fff;vertical-align:middle}
+  .jour.sel{border-left-color:var(--victoire);background:#f2faf5}
+  .jour.sel .jsel{background:var(--victoire);border-color:var(--victoire)}
+  .barre-select{position:sticky;top:0;z-index:15;background:var(--asphalte);color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .barre-select .bs-n{font-weight:800;flex:1;min-width:120px}
+  .barre-select button{border:none;border-radius:8px;padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer}
+  .stat{cursor:default}
+  .liste-item{background:var(--carte);border:1px solid var(--ligne);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+  .liste-item .li-txt{white-space:pre-wrap;word-break:break-word;cursor:pointer}
+  .liste-item .li-meta{font-size:12px;color:var(--muet);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+  .liste-item .li-meta b{color:var(--encre)}
+  .li-regler{flex:0 0 auto;background:var(--victoire);color:#fff;border:none;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;text-transform:uppercase}
   #zone-impression{display:none}
   @media print{
     body{background:#fff;padding:0}
@@ -183,6 +198,7 @@
     .imp-sous2{font-size:12px;color:#333;margin-top:3px}
     .imp-tete .t{font-size:20px;font-weight:800}.imp-tete .c{font-size:13px}
     .imp-chantier{font-size:22px;font-weight:800;border-bottom:2px solid #f5a623;padding-bottom:4px;margin:18px 0 4px}
+    .imp-jourdate{font-size:16px;font-weight:800;border-bottom:1px solid #000;padding-bottom:2px;margin:16px 0 6px}
     .imp-eq{font-size:13px;font-weight:700;background:#eee;display:inline-block;padding:3px 9px;border-radius:3px;margin:2px 0 8px}
     .imp-meta{font-size:12px;margin-bottom:10px}
     .imp-sec{margin-bottom:12px;page-break-inside:avoid}
@@ -199,9 +215,12 @@
 <body>
 
 <header>
-  <div>
-    <div class="titre">Journal des équipes</div>
-    <div class="compagnie" id="hdr-compagnie">Excavations R.S.R. inc.</div>
+  <div class="marque">
+    <img class="logo" id="logo-hdr" alt="">
+    <div>
+      <div class="titre">Journal des équipes</div>
+      <div class="compagnie" id="hdr-compagnie">Excavations R.S.R. inc.</div>
+    </div>
   </div>
   <div class="badge" id="hdr-badge" onclick="allerA('projets')" style="cursor:pointer">Local</div>
 </header>
@@ -230,7 +249,7 @@
 
   <!-- ====== JOURNAL ====== -->
   <section id="vue-journal" class="vue">
-    <div class="section-titre">Journal</div>
+    <div class="section-titre" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Journal</span><button class="mini-btn" id="btn-select" onclick="toggleSelection()">🖨 Sélection</button></div>
     <div class="filtre-bar">
       <select id="filtre-projet" onchange="rendreJournal()"><option value="">Tous les chantiers</option></select>
       <select id="filtre-equipe" onchange="rendreJournal()"><option value="">Toutes les équipes</option></select>
@@ -238,6 +257,11 @@
       <input type="month" id="filtre-mois" onchange="rendreJournal()">
     </div>
     <div class="resume" id="resume"></div>
+    <div class="barre-select" id="barre-select" style="display:none">
+      <span class="bs-n" id="bs-n">0 sélectionnée</span>
+      <button style="background:#fff;color:var(--asphalte)" onclick="toutSelectionner()">Tout</button>
+      <button style="background:var(--hiviz);color:#241a00" onclick="imprimerSelection()">🖨 Imprimer</button>
+    </div>
     <div id="liste-journal"></div>
   </section>
 
@@ -322,6 +346,13 @@
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox" onclick="fermerLightbox()"><img id="lightbox-img" src="" alt="Photo"></div>
 
+
+<div class="modale-fond" id="modale-liste" onclick="if(event.target===this)fermerListe()">
+  <div class="modale">
+    <div class="modale-tete"><h2 id="ml-titre" style="font-size:18px"></h2><button class="fermer" onclick="fermerListe()">×</button></div>
+    <div id="ml-corps"></div>
+  </div>
+</div>
 
 <div id="zone-impression"></div>
 
@@ -593,8 +624,8 @@ async function rendreJournal(){
   let ouverts=0,vics=0;
   jours.forEach(j=>blocsFiltres(j,fP,fE,fS).forEach(b=>{ouverts+=(b.enjeux||[]).filter(x=>x.statut==='ouvert').length;vics+=(b.victoires||[]).length;}));
   document.getElementById('resume').innerHTML=
-    `<div class="stat enjeux"><div class="n mono">${ouverts}</div><div class="l">Enjeux ouverts</div></div>
-     <div class="stat victoires"><div class="n mono">${vics}</div><div class="l">Victoires</div></div>`;
+    `<div class="stat enjeux" onclick="ouvrirEnjeux()" style="cursor:pointer"><div class="n mono">${ouverts}</div><div class="l">Enjeux ouverts ▸</div></div>
+     <div class="stat victoires" onclick="ouvrirVictoires()" style="cursor:pointer"><div class="n mono">${vics}</div><div class="l">Victoires ▸</div></div>`;
 
   const c=document.getElementById('liste-journal');
   if(!jours.length){c.innerHTML=`<div class="vide"><div class="gros">📖</div><p><b>Aucune journée</b></p><p>${journees.length?'Rien pour ce filtre.':'Commence dans l\'onglet Journée.'}</p></div>`;return;}
@@ -603,8 +634,11 @@ async function rendreJournal(){
     let enj=0,ouv=0,vic=0,af=0;
     bl.forEach(b=>{enj+=(b.enjeux||[]).length;ouv+=(b.enjeux||[]).filter(x=>x.statut==='ouvert').length;vic+=(b.victoires||[]).length;af+=normSuivis(b.suivis).filter(x=>!x.fait).length;});
     const eqChips=bl.map(b=>`<span class="j-eq">${echapper(b.equipe||'Équipe')} <span class="sc">${echapper(nomProjet(b.projetId))}</span>${b.sousCode?` · ${echapper(b.sousCode)}`:''}</span>`).join('');
-    return `<div class="jour" onclick="voirJournee('${j.id}')">
-      <div class="j-haut"><span class="j-date">${dateLongue(j.date)}</span><span class="j-nb">${bl.length} équipe${bl.length>1?'s':''}</span></div>
+    const sel=selJours.has(j.id);
+    const clic=modeSelection?`toggleJour('${j.id}')`:`voirJournee('${j.id}')`;
+    const coche=modeSelection?`<span class="jsel">${sel?'✓':''}</span>`:'';
+    return `<div class="jour ${sel?'sel':''}" onclick="${clic}">
+      <div class="j-haut"><span class="j-date">${coche}${dateLongue(j.date)}</span><span class="j-nb">${bl.length} équipe${bl.length>1?'s':''}</span></div>
       <div class="j-equipes">${eqChips}</div>
       <div class="j-pills">
         ${enj?`<span class="pill enjeu">⚠ ${enj}${ouv?` · ${ouv} ouvert${ouv>1?'s':''}`:''}</span>`:''}
@@ -612,6 +646,80 @@ async function rendreJournal(){
         ${af?`<span class="pill suivi">📌 ${af} à faire</span>`:''}
       </div></div>`;
   }).join('');
+  if(modeSelection) majBarreSelect();
+}
+
+/* --- sélection & impression multiple --- */
+let modeSelection=false, selJours=new Set();
+async function joursFiltres(){
+  const journees=(await tousLes('journees')).sort((a,b)=>b.date.localeCompare(a.date)||(b.majLe||0)-(a.majLe||0));
+  const fP=document.getElementById('filtre-projet').value,fE=document.getElementById('filtre-equipe').value,fS=document.getElementById('filtre-souscode').value,fM=document.getElementById('filtre-mois').value;
+  const jours=journees.filter(j=>(!fM||j.date.startsWith(fM))&&blocsFiltres(j,fP,fE,fS).length);
+  return {jours,fP,fE,fS,fM};
+}
+function toggleSelection(){
+  modeSelection=!modeSelection; if(!modeSelection) selJours.clear();
+  document.getElementById('barre-select').style.display=modeSelection?'flex':'none';
+  document.getElementById('btn-select').textContent=modeSelection?'✕ Annuler':'🖨 Sélection';
+  rendreJournal();
+}
+function toggleJour(id){ if(selJours.has(id))selJours.delete(id); else selJours.add(id); rendreJournal(); }
+function majBarreSelect(){ const b=document.getElementById('bs-n'); if(b)b.textContent=selJours.size+' sélectionnée'+(selJours.size>1?'s':''); }
+async function toutSelectionner(){ const {jours}=await joursFiltres(); const tous=jours.length&&jours.every(j=>selJours.has(j.id)); jours.forEach(j=>{ if(tous)selJours.delete(j.id); else selJours.add(j.id); }); rendreJournal(); }
+async function imprimerSelection(){
+  if(!selJours.size){toast('Sélectionne au moins une journée');return;}
+  const {jours,fP,fS}=await joursFiltres();
+  const choisis=jours.filter(j=>selJours.has(j.id)).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!choisis.length){toast('Rien à imprimer');return;}
+  const gros=fP?chantierTitre(fP):'Rapport';
+  const sous=fS?('Sous-code : '+fS):(choisis.length+' journée'+(choisis.length>1?'s':''));
+  document.getElementById('zone-impression').innerHTML=enteteImpression(gros,sous)+choisis.map((j,i)=>`<div class="${i<choisis.length-1?'imp-saut':''}"><div class="imp-jourdate">${dateLongue(j.date)}</div>${blocsFiltres(j,fP,'',fS).map(b=>blocImpression(b,'',true)).join('')}</div>`).join('');
+  setTimeout(()=>window.print(),80);
+}
+/* --- listes enjeux / victoires (dashboard) --- */
+function fermerListe(){document.getElementById('modale-liste').classList.remove('on');}
+async function ouvrirEnjeux(){
+  const {jours,fP,fE,fS}=await joursFiltres();
+  let items=[];
+  jours.forEach(j=>blocsFiltres(j,fP,fE,fS).forEach(b=>{const bi=j.equipes.indexOf(b);(b.enjeux||[]).forEach((e,ei)=>{if(e.statut==='ouvert')items.push({jourId:j.id,bi,ei,txt:e.txt,projetId:b.projetId,equipe:b.equipe,date:j.date});});}));
+  document.getElementById('ml-titre').textContent='Enjeux ouverts ('+items.length+')';
+  const corps=document.getElementById('ml-corps');
+  if(!items.length){corps.innerHTML=`<div class="vide"><div class="gros">✅</div><p><b>Aucun enjeu ouvert</b></p><p>Beau travail !</p></div>`;}
+  else{
+    const grp=[...new Set(items.map(i=>i.projetId))].sort((x,y)=>nomProjet(x).localeCompare(nomProjet(y)));
+    corps.innerHTML=grp.map(pid=>`<div class="grp-titre">${echapper(nomProjet(pid))}</div>`+items.filter(i=>i.projetId===pid).map(i=>`
+      <div class="liste-item" style="border-left:4px solid var(--enjeu)">
+        <div style="flex:1;min-width:0"><div class="li-txt" onclick="voirJournee('${i.jourId}')">${echapper(i.txt)}</div>
+          <div class="li-meta">${i.equipe?`<span>👷 <b>${echapper(i.equipe)}</b></span>`:''}<span class="mono">${dateFr(i.date)}</span></div></div>
+        <button class="li-regler" onclick="reglerEnjeu('${i.jourId}',${i.bi},${i.ei})">Régler ✓</button>
+      </div>`).join('')).join('');
+  }
+  document.getElementById('modale-liste').classList.add('on');
+}
+async function reglerEnjeu(jourId,bi,ei){
+  const j=(await tousLes('journees')).find(x=>x.id===jourId);if(!j)return;
+  if(!j.equipes[bi]||!j.equipes[bi].enjeux[ei])return;
+  j.equipes[bi].enjeux[ei].statut='regle';j.majLe=Date.now();
+  await mettre('journees',j);marquerModif();
+  toast('Enjeu réglé ✓');
+  await ouvrirEnjeux(); rendreJournal();
+}
+async function ouvrirVictoires(){
+  const {jours,fP,fE,fS}=await joursFiltres();
+  let items=[];
+  jours.forEach(j=>blocsFiltres(j,fP,fE,fS).forEach(b=>{(b.victoires||[]).forEach(v=>{items.push({jourId:j.id,txt:v,projetId:b.projetId,equipe:b.equipe,date:j.date});});}));
+  document.getElementById('ml-titre').textContent='Victoires ('+items.length+')';
+  const corps=document.getElementById('ml-corps');
+  if(!items.length){corps.innerHTML=`<div class="vide"><div class="gros">★</div><p><b>Aucune victoire notée</b></p></div>`;}
+  else{
+    const grp=[...new Set(items.map(i=>i.projetId))].sort((x,y)=>nomProjet(x).localeCompare(nomProjet(y)));
+    corps.innerHTML=grp.map(pid=>`<div class="grp-titre">${echapper(nomProjet(pid))}</div>`+items.filter(i=>i.projetId===pid).map(i=>`
+      <div class="liste-item" style="border-left:4px solid var(--victoire)">
+        <div style="flex:1;min-width:0"><div class="li-txt" onclick="voirJournee('${i.jourId}')">★ ${echapper(i.txt)}</div>
+          <div class="li-meta">${i.equipe?`<span>👷 <b>${echapper(i.equipe)}</b></span>`:''}<span class="mono">${dateFr(i.date)}</span></div></div>
+      </div>`).join('')).join('');
+  }
+  document.getElementById('modale-liste').classList.add('on');
 }
 
 /* ---------- Détail journée ---------- */
@@ -951,6 +1059,7 @@ window.addEventListener('offline',()=>majEtatNuage());
 (async function init(){
   try{
     await ouvrirDB();
+    { const lh=document.getElementById('logo-hdr'); if(lh) lh.src=LOGO; }
     await chargerReglages();
     await chargerProjets();
     await migrerSiBesoin();
