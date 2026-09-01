@@ -195,7 +195,7 @@
     <div class="titre">Journal des équipes</div>
     <div class="compagnie" id="hdr-compagnie">Excavations R.S.R. inc.</div>
   </div>
-  <div class="badge">Hors-ligne</div>
+  <div class="badge" id="hdr-badge" onclick="allerA('projets')" style="cursor:pointer">Local</div>
 </header>
 
 <main>
@@ -259,6 +259,30 @@
     </div>
     <div class="section-titre">Liste des chantiers</div>
     <div id="liste-projets"></div>
+    <div class="section-titre">Nuage (Supabase)</div>
+    <div class="carte">
+      <p class="aide" style="margin:0 0 12px">Colle l'URL de ton projet Supabase pis ta clé publique. Tes données locales restent, pis se synchronisent dans ton nuage.</p>
+      <label class="champ"><span class="lbl">URL du projet</span><input type="url" id="sb-url" placeholder="https://xxxx.supabase.co"></label>
+      <label class="champ"><span class="lbl">Clé publique (anon / publishable)</span><input type="text" id="sb-key" placeholder="eyJ… ou sb_publishable_…"></label>
+      <button class="btn btn-secondaire" style="margin-bottom:12px" onclick="enregistrerConfigNuage()">Enregistrer la config</button>
+
+      <div id="sb-avant-login" style="display:none;border-top:1px solid var(--ligne);padding-top:14px">
+        <label class="champ"><span class="lbl">Courriel</span><input type="email" id="sb-email" placeholder="toi@exemple.com" autocomplete="username"></label>
+        <label class="champ"><span class="lbl">Mot de passe</span><input type="password" id="sb-mdp" autocomplete="current-password"></label>
+        <button class="btn btn-sombre" onclick="connexionNuage()">Se connecter</button>
+      </div>
+
+      <div id="sb-apres-login" style="display:none;border-top:1px solid var(--ligne);padding-top:14px">
+        <p style="margin:0 0 4px"><b>Connecté :</b> <span id="sb-courriel-actuel" class="mono"></span></p>
+        <p class="aide" id="sb-lastsync" style="margin:0 0 12px"></p>
+        <div class="paire">
+          <button class="btn btn-secondaire petit" style="width:100%" onclick="pousserNuage(false)">⬆ Envoyer au nuage</button>
+          <button class="btn btn-secondaire petit" style="width:100%" onclick="chargerDuNuage()">⬇ Charger du nuage</button>
+        </div>
+        <button class="btn btn-secondaire petit" style="width:100%;margin-top:8px" onclick="deconnexionNuage()">Se déconnecter</button>
+      </div>
+    </div>
+
     <div class="section-titre">Sauvegarde & réglages</div>
     <div class="carte">
       <label class="champ"><span class="lbl">Nom de la compagnie</span><input type="text" id="reg-compagnie" placeholder="Nom affiché sur les rapports"></label>
@@ -289,6 +313,8 @@
 
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox" onclick="fermerLightbox()"><img id="lightbox-img" src="" alt="Photo"></div>
+
+
 <div id="zone-impression"></div>
 
 <script>
@@ -533,7 +559,7 @@ async function sauvegarder(){
   }
   jour.majLe=Date.now();
   await mettre('journees',jour);
-  editionId=null;
+  editionId=null;marquerModif();
   toast('Journée enregistrée ✓');
   await majDatalists();
   allerA('journal');
@@ -612,7 +638,7 @@ async function modifierJournee(id){
   const j=(await tousLes('journees')).find(x=>x.id===id);if(!j)return;
   fermerModale();allerA('nouveau');chargerJournee(j,j.date===auj());
 }
-async function supprimerJournee(id){if(!confirm('Supprimer toute cette journée ? Définitif.'))return;await supprimer('journees',id);fermerModale();toast('Journée supprimée');rendreJournal();}
+async function supprimerJournee(id){if(!confirm('Supprimer toute cette journée ? Définitif.'))return;await supprimer('journees',id);marquerModif();fermerModale();toast('Journée supprimée');rendreJournal();}
 
 /* ---------- Suivis ---------- */
 async function rendreSuivis(){
@@ -672,7 +698,7 @@ async function basculerSuivi(jourId,bi,si){
   const j=(await tousLes('journees')).find(x=>x.id===jourId);if(!j)return;
   const sv=normSuivis(j.equipes[bi].suivis);if(!sv[si])return;
   sv[si].fait=!sv[si].fait;j.equipes[bi].suivis=sv;j.majLe=Date.now();
-  await mettre('journees',j);rendreSuivis();
+  await mettre('journees',j);marquerModif();rendreSuivis();
 }
 
 /* ---------- Projets ---------- */
@@ -682,7 +708,7 @@ async function ajouterProjet(){
   const nom=document.getElementById('np-nom').value.trim();
   const client=document.getElementById('np-client').value.trim();
   if(!numero&&!nom){toast('Mets au moins un numéro ou un nom');return;}
-  await mettre('projets',{id:uid(),numero,nom,client,actif:true,creeLe:Date.now()});
+  await mettre('projets',{id:uid(),numero,nom,client,actif:true,creeLe:Date.now()});marquerModif();
   document.getElementById('np-numero').value='';document.getElementById('np-nom').value='';document.getElementById('np-client').value='';
   await chargerProjets();rendreProjets();toast('Chantier créé ✓');
 }
@@ -703,12 +729,12 @@ async function rendreProjets(){
       </div></div>`;
   }).join('');
 }
-async function basculerArchive(id){const p=projetsCache.find(x=>x.id===id);if(!p)return;p.actif=p.actif===false;await mettre('projets',p);await chargerProjets();rendreProjets();}
-async function supprimerProjet(id,n){if(n>0){toast('Ce chantier a '+n+' bloc(s)-équipe rattachés');return;}if(!confirm('Supprimer ce chantier ?'))return;await supprimer('projets',id);await chargerProjets();rendreProjets();toast('Chantier supprimé');}
+async function basculerArchive(id){const p=projetsCache.find(x=>x.id===id);if(!p)return;p.actif=p.actif===false;await mettre('projets',p);marquerModif();await chargerProjets();rendreProjets();}
+async function supprimerProjet(id,n){if(n>0){toast('Ce chantier a '+n+' bloc(s)-équipe rattachés');return;}if(!confirm('Supprimer ce chantier ?'))return;await supprimer('projets',id);marquerModif();await chargerProjets();rendreProjets();toast('Chantier supprimé');}
 
 /* ---------- Réglages ---------- */
 async function chargerReglages(){const nom=await lireMeta('compagnie');if(nom){document.getElementById('hdr-compagnie').textContent=nom;document.getElementById('reg-compagnie').value=nom;}else document.getElementById('reg-compagnie').value=document.getElementById('hdr-compagnie').textContent;}
-async function enregistrerReglages(){const nom=document.getElementById('reg-compagnie').value.trim()||'Compagnie';await mettre('meta',{cle:'compagnie',valeur:nom});document.getElementById('hdr-compagnie').textContent=nom;toast('Enregistré ✓');}
+async function enregistrerReglages(){const nom=document.getElementById('reg-compagnie').value.trim()||'Compagnie';await mettre('meta',{cle:'compagnie',valeur:nom});marquerModif();document.getElementById('hdr-compagnie').textContent=nom;toast('Enregistré ✓');}
 
 /* ---------- Impression ---------- */
 function blocImpression(b,dateStr){
@@ -751,7 +777,7 @@ function importerSauvegarde(input){
     if(data.journees&&data.journees.length){for(const j of data.journees)await mettre('journees',j);}
     else if(data.entrees&&data.entrees.length){await migrerEntrees(data.entrees);}
     if(data.compagnie)await mettre('meta',{cle:'compagnie',valeur:data.compagnie});
-    await chargerProjets();await chargerReglages();toast('Restauré ✓');allerA('journal');
+    await chargerProjets();await chargerReglages();marquerModif();toast('Restauré ✓');allerA('journal');
   }catch(err){toast('Fichier invalide');console.error(err);}input.value='';};
   l.readAsText(f);
 }
@@ -773,6 +799,142 @@ async function migrerSiBesoin(){
   if(vieux.length){ await migrerEntrees(vieux); toast('Anciennes entrées migrées ✓'); }
 }
 
+/* ================= NUAGE (Supabase) ================= */
+let sbClient=null, sbUser=null, pushTimer=null;
+
+function chargerLib(){
+  return new Promise(res=>{
+    if(typeof supabase!=='undefined'&&supabase.createClient) return res(true);
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    s.onload=()=>res(true); s.onerror=()=>res(false);
+    document.head.appendChild(s);
+  });
+}
+async function initSupabase(url,key){
+  const ok=await chargerLib();
+  if(!ok||typeof supabase==='undefined'||!supabase.createClient){ sbClient=null; majBadge('local'); return; }
+  try{ sbClient=supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true}}); }
+  catch(e){ console.error(e); sbClient=null; }
+}
+async function chargerConfigNuage(){
+  const url=await lireMeta('sb_url'), key=await lireMeta('sb_key');
+  if(document.getElementById('sb-url')) document.getElementById('sb-url').value=url||'';
+  if(document.getElementById('sb-key')) document.getElementById('sb-key').value=key||'';
+  if(url&&key){ await initSupabase(url,key); await verifierSession(); }
+  await majEtatNuage();
+}
+async function enregistrerConfigNuage(){
+  const url=document.getElementById('sb-url').value.trim().replace(/\/+$/,'');
+  const key=document.getElementById('sb-key').value.trim();
+  if(!url||!key){toast('Colle ton URL et ta clé');return;}
+  await mettre('meta',{cle:'sb_url',valeur:url});
+  await mettre('meta',{cle:'sb_key',valeur:key});
+  await initSupabase(url,key);
+  await verifierSession();
+  await majEtatNuage();
+  toast(sbClient?'Config nuage enregistrée ✓':'Config gardée, mais la librairie ne charge pas (pas de signal ?)');
+}
+async function verifierSession(){
+  if(!sbClient){sbUser=null;return;}
+  try{ const {data}=await sbClient.auth.getSession(); sbUser=data.session?data.session.user:null; }
+  catch(e){ sbUser=null; }
+}
+async function connexionNuage(){
+  if(!sbClient){toast('Enregistre d\'abord ta config');return;}
+  const email=document.getElementById('sb-email').value.trim();
+  const mdp=document.getElementById('sb-mdp').value;
+  if(!email||!mdp){toast('Entre courriel et mot de passe');return;}
+  majBadge('sync');
+  const {data,error}=await sbClient.auth.signInWithPassword({email,password:mdp});
+  if(error){toast('Connexion refusée : '+error.message);await majEtatNuage();return;}
+  sbUser=data.user; document.getElementById('sb-mdp').value='';
+  toast('Connecté ✓');
+  await syncOuverture();
+  await majEtatNuage();
+}
+async function deconnexionNuage(){ if(sbClient){try{await sbClient.auth.signOut();}catch(e){}} sbUser=null; await majEtatNuage(); toast('Déconnecté'); }
+
+function viderStore(s){return new Promise((res,rej)=>{const r=tx(s,'readwrite').clear();r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+async function localVide(){ const j=await tousLes('journees'); const p=await tousLes('projets'); return !j.length && !p.length; }
+
+async function pousserNuage(silencieux){
+  if(!sbClient||!sbUser){ if(!silencieux)toast('Connecte-toi d\'abord'); return; }
+  if(!navigator.onLine){ if(!silencieux)toast('Pas de signal'); majBadge('offline'); return; }
+  majBadge('sync');
+  const data={projets:await tousLes('projets'),journees:await tousLes('journees'),compagnie:await lireMeta('compagnie'),majGlobal:(await lireMeta('majGlobal'))||Date.now()};
+  const {data:row,error}=await sbClient.from('journal_data').upsert({user_id:sbUser.id,data,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select().single();
+  if(error){ if(!silencieux)toast('Erreur nuage : '+error.message); majBadge('erreur'); return; }
+  const t=Date.parse(row.updated_at);
+  await mettre('meta',{cle:'lastSync',valeur:t});
+  await mettre('meta',{cle:'majGlobal',valeur:t});
+  await majEtatNuage();
+  if(!silencieux)toast('Envoyé au nuage ✓');
+}
+async function tirerNuage(silencieux){
+  if(!sbClient||!sbUser){ if(!silencieux)toast('Connecte-toi d\'abord'); return null; }
+  if(!navigator.onLine){ if(!silencieux)toast('Pas de signal'); return null; }
+  majBadge('sync');
+  const {data:row,error}=await sbClient.from('journal_data').select('data,updated_at').eq('user_id',sbUser.id).maybeSingle();
+  if(error){ if(!silencieux)toast('Erreur nuage : '+error.message); majBadge('erreur'); return null; }
+  await majEtatNuage();
+  return row;
+}
+async function appliquerNuage(row){
+  const d=row.data||{};
+  await viderStore('journees'); await viderStore('projets');
+  for(const p of (d.projets||[])) await mettre('projets',p);
+  for(const j of (d.journees||[])) await mettre('journees',j);
+  if(d.compagnie) await mettre('meta',{cle:'compagnie',valeur:d.compagnie});
+  const t=Date.parse(row.updated_at);
+  await mettre('meta',{cle:'lastSync',valeur:t});
+  await mettre('meta',{cle:'majGlobal',valeur:t});
+  await chargerProjets(); await chargerReglages();
+}
+async function chargerDuNuage(){
+  const row=await tirerNuage(false);
+  if(!row){toast('Rien dans le nuage');return;}
+  if(!confirm('Charger la version du nuage ? Ça remplace les données locales de cet appareil.'))return;
+  await appliquerNuage(row); editionId=null; rafraichirVueCourante(); toast('Chargé du nuage ✓');
+}
+async function syncOuverture(){
+  if(!sbClient||!sbUser) return;
+  if(!navigator.onLine){ majBadge('offline'); return; }
+  const row=await tirerNuage(true);
+  const localMaj=(await lireMeta('majGlobal'))||0;
+  const lastSync=(await lireMeta('lastSync'))||0;
+  if(!row){ if(!(await localVide())) await pousserNuage(true); return; }
+  const cloudTime=Date.parse(row.updated_at);
+  if(await localVide()){ await appliquerNuage(row); editionId=null; rafraichirVueCourante(); return; }
+  if(localMaj>lastSync && cloudTime>lastSync){ majBadge('conflit'); toast('Conflit nuage/local — choisis dans Chantiers ▸ Nuage'); return; }
+  if(cloudTime>lastSync){ await appliquerNuage(row); editionId=null; rafraichirVueCourante(); toast('Mis à jour depuis le nuage ✓'); return; }
+  if(localMaj>lastSync){ await pousserNuage(true); }
+}
+function rafraichirVueCourante(){ const b=document.querySelector('nav.onglets button.on'); if(b) allerA(b.dataset.vue); }
+function marquerModif(){ mettre('meta',{cle:'majGlobal',valeur:Date.now()}); planifierPush(); }
+function planifierPush(){ if(!sbClient||!sbUser||!navigator.onLine)return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>pousserNuage(true),1500); }
+function majBadge(etat){
+  const b=document.getElementById('hdr-badge'); if(!b)return;
+  const map={local:['Local','#6b7280','#fff'],sync:['Sync…','#f5a623','#241a00'],ok:['Nuage ✓','#1f7a43','#fff'],offline:['Hors-ligne','#6b7280','#fff'],erreur:['Erreur','#c8362f','#fff'],conflit:['Conflit','#c8362f','#fff']};
+  const v=map[etat]||map.local; b.textContent=v[0]; b.style.background=v[1]; b.style.color=v[2];
+}
+async function majEtatNuage(){
+  const configure=!!sbClient, connecte=!!sbUser;
+  if(!configure||!connecte) majBadge('local');
+  else if(!navigator.onLine) majBadge('offline');
+  else majBadge('ok');
+  const av=document.getElementById('sb-avant-login'), ap=document.getElementById('sb-apres-login');
+  if(av) av.style.display=(configure&&!connecte)?'block':'none';
+  if(ap) ap.style.display=connecte?'block':'none';
+  if(connecte){
+    document.getElementById('sb-courriel-actuel').textContent=sbUser.email||'';
+    const ls=(await lireMeta('lastSync'))||0;
+    document.getElementById('sb-lastsync').textContent=ls?('Dernière synchro : '+new Date(ls).toLocaleString('fr-CA')):'Jamais synchronisé';
+  }
+}
+window.addEventListener('online',()=>{majEtatNuage();planifierPush();});
+window.addEventListener('offline',()=>majEtatNuage());
+
 /* ---------- Démarrage ---------- */
 (async function init(){
   try{
@@ -782,6 +944,9 @@ async function migrerSiBesoin(){
     await migrerSiBesoin();
     await reinitFormulaire();
     await majDatalists();
+    await chargerConfigNuage();
+    if(sbUser) await syncOuverture();
+    await majEtatNuage();
   }catch(e){document.body.innerHTML='<p style="padding:24px">Erreur : stockage local inaccessible. Essaie hors mode privé.</p>';console.error(e);}
 })();
 </script>
